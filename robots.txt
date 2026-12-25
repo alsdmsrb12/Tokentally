@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tests/
+
+Sitemap: https://alsdmsrb12.github.io/tokentally/sitemap.xml

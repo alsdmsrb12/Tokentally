@@ -1,0 +1,3299 @@
+{
+ "verified": "2026-12-26",
+ "tolerance": 1e-09,
+ "modelCount": 23,
+ "scenarios": [
+  {
+   "name": "s1_defaults",
+   "inputs": {
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "requests": 10000,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 4.5,
+     "perYearUsd": 54.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 4.5,
+     "perYearUsd": 54.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00125,
+     "perMonthUsd": 12.5,
+     "perYearUsd": 150.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00185,
+     "perMonthUsd": 18.5,
+     "perYearUsd": 222.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.01,
+     "perMonthUsd": 100.0,
+     "perYearUsd": 1200.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 135.0,
+     "perYearUsd": 1620.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 135.0,
+     "perYearUsd": 1620.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.0225,
+     "perMonthUsd": 225.0,
+     "perYearUsd": 2700.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    }
+   ],
+   "minMonthlyUsd": 4.5,
+   "maxMonthlyUsd": 360.0,
+   "spreadMultiple": 80.0,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s2_cache50",
+   "inputs": {
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "requests": 10000,
+    "cachedShare": 50,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00036,
+     "perMonthUsd": 3.6,
+     "perYearUsd": 43.2
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00036,
+     "perMonthUsd": 3.6,
+     "perYearUsd": 43.2
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.001025,
+     "perMonthUsd": 10.25,
+     "perYearUsd": 123.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00158,
+     "perMonthUsd": 15.8,
+     "perYearUsd": 189.60000000000002
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0027,
+     "perMonthUsd": 27.0,
+     "perYearUsd": 324.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0027,
+     "perMonthUsd": 27.0,
+     "perYearUsd": 324.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.00355,
+     "perMonthUsd": 35.5,
+     "perYearUsd": 426.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0036,
+     "perMonthUsd": 36.0,
+     "perYearUsd": 432.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.005325,
+     "perMonthUsd": 53.25,
+     "perYearUsd": 639.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.005325,
+     "perMonthUsd": 53.25,
+     "perYearUsd": 639.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.0082,
+     "perMonthUsd": 82.0,
+     "perYearUsd": 984.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.01065,
+     "perMonthUsd": 106.5,
+     "perYearUsd": 1278.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0108,
+     "perMonthUsd": 108.0,
+     "perYearUsd": 1296.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0142,
+     "perMonthUsd": 142.0,
+     "perYearUsd": 1704.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0142,
+     "perMonthUsd": 142.0,
+     "perYearUsd": 1704.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.0142,
+     "perMonthUsd": 142.0,
+     "perYearUsd": 1704.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.0282,
+     "perMonthUsd": 282.0,
+     "perYearUsd": 3384.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0284,
+     "perMonthUsd": 284.0,
+     "perYearUsd": 3408.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0284,
+     "perMonthUsd": 284.0,
+     "perYearUsd": 3408.0
+    }
+   ],
+   "minMonthlyUsd": 3.6,
+   "maxMonthlyUsd": 284.0,
+   "spreadMultiple": 78.88888888888889,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s3_batch",
+   "inputs": {
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "requests": 10000,
+    "cachedShare": 0,
+    "batch": true,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.000225,
+     "perMonthUsd": 2.25,
+     "perYearUsd": 27.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.000225,
+     "perMonthUsd": 2.25,
+     "perYearUsd": 27.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.000625,
+     "perMonthUsd": 6.25,
+     "perYearUsd": 75.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.000925,
+     "perMonthUsd": 9.25,
+     "perYearUsd": 111.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0016875,
+     "perMonthUsd": 16.875,
+     "perYearUsd": 202.5
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0016875,
+     "perMonthUsd": 16.875,
+     "perYearUsd": 202.5
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.00225,
+     "perMonthUsd": 22.5,
+     "perYearUsd": 270.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.00225,
+     "perMonthUsd": 22.5,
+     "perYearUsd": 270.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.005,
+     "perMonthUsd": 50.0,
+     "perYearUsd": 600.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.01125,
+     "perMonthUsd": 112.5,
+     "perYearUsd": 1350.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    }
+   ],
+   "minMonthlyUsd": 2.25,
+   "maxMonthlyUsd": 180.0,
+   "spreadMultiple": 80.0,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s4_cache50_batch",
+   "inputs": {
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "requests": 10000,
+    "cachedShare": 50,
+    "batch": true,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00018,
+     "perMonthUsd": 1.8,
+     "perYearUsd": 21.6
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00018,
+     "perMonthUsd": 1.8,
+     "perYearUsd": 21.6
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0005125,
+     "perMonthUsd": 5.125,
+     "perYearUsd": 61.5
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00079,
+     "perMonthUsd": 7.9,
+     "perYearUsd": 94.80000000000001
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.00135,
+     "perMonthUsd": 13.5,
+     "perYearUsd": 162.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.00135,
+     "perMonthUsd": 13.5,
+     "perYearUsd": 162.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.001775,
+     "perMonthUsd": 17.75,
+     "perYearUsd": 213.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0018,
+     "perMonthUsd": 18.0,
+     "perYearUsd": 216.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.0026625,
+     "perMonthUsd": 26.625,
+     "perYearUsd": 319.5
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.0026625,
+     "perMonthUsd": 26.625,
+     "perYearUsd": 319.5
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00355,
+     "perMonthUsd": 35.5,
+     "perYearUsd": 426.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.00355,
+     "perMonthUsd": 35.5,
+     "perYearUsd": 426.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.00355,
+     "perMonthUsd": 35.5,
+     "perYearUsd": 426.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.0041,
+     "perMonthUsd": 41.0,
+     "perYearUsd": 492.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.005325,
+     "perMonthUsd": 53.25,
+     "perYearUsd": 639.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0054,
+     "perMonthUsd": 54.0,
+     "perYearUsd": 648.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.0071,
+     "perMonthUsd": 71.0,
+     "perYearUsd": 852.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.0141,
+     "perMonthUsd": 141.0,
+     "perYearUsd": 1692.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0142,
+     "perMonthUsd": 142.0,
+     "perYearUsd": 1704.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0142,
+     "perMonthUsd": 142.0,
+     "perYearUsd": 1704.0
+    }
+   ],
+   "minMonthlyUsd": 1.8,
+   "maxMonthlyUsd": 142.0,
+   "spreadMultiple": 78.88888888888889,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s5_long_300k",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 300000,
+    "outputTokens": 1000,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "long",
+     "perRequestUsd": 0.06075,
+     "perMonthUsd": 0.06075,
+     "perYearUsd": 0.729
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0765,
+     "perMonthUsd": 0.0765,
+     "perYearUsd": 0.9179999999999999
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0925,
+     "perMonthUsd": 0.0925,
+     "perYearUsd": 1.1099999999999999
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.1525,
+     "perMonthUsd": 0.1525,
+     "perYearUsd": 1.83
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.22875,
+     "perMonthUsd": 0.22875,
+     "perYearUsd": 2.745
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.22875,
+     "perMonthUsd": 0.22875,
+     "perYearUsd": 2.745
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.305,
+     "perMonthUsd": 0.305,
+     "perYearUsd": 3.66
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.4575,
+     "perMonthUsd": 0.4575,
+     "perYearUsd": 5.49
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.4575,
+     "perMonthUsd": 0.4575,
+     "perYearUsd": 5.49
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "long",
+     "perRequestUsd": 0.6075,
+     "perMonthUsd": 0.6075,
+     "perYearUsd": 7.290000000000001
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.61,
+     "perMonthUsd": 0.61,
+     "perYearUsd": 7.32
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.61,
+     "perMonthUsd": 0.61,
+     "perYearUsd": 7.32
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.915,
+     "perMonthUsd": 0.915,
+     "perYearUsd": 10.98
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.915,
+     "perMonthUsd": 0.915,
+     "perYearUsd": 10.98
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "long",
+     "perRequestUsd": 1.215,
+     "perMonthUsd": 1.215,
+     "perYearUsd": 14.580000000000002
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "long",
+     "perRequestUsd": 1.218,
+     "perMonthUsd": 1.218,
+     "perYearUsd": 14.616
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 1.22,
+     "perMonthUsd": 1.22,
+     "perYearUsd": 14.64
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 1.22,
+     "perMonthUsd": 1.22,
+     "perYearUsd": 14.64
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 1.22,
+     "perMonthUsd": 1.22,
+     "perYearUsd": 14.64
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 1.525,
+     "perMonthUsd": 1.525,
+     "perYearUsd": 18.299999999999997
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 2.44,
+     "perMonthUsd": 2.44,
+     "perYearUsd": 29.28
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "long",
+     "perRequestUsd": 4.86,
+     "perMonthUsd": 4.86,
+     "perYearUsd": 58.32000000000001
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "long",
+     "perRequestUsd": 4.86,
+     "perMonthUsd": 4.86,
+     "perYearUsd": 58.32000000000001
+    }
+   ],
+   "minMonthlyUsd": 0.06075,
+   "maxMonthlyUsd": 4.86,
+   "spreadMultiple": 80.00000000000001,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s6_boundary_272000",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 272000,
+    "outputTokens": 100,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.02725,
+     "perMonthUsd": 0.02725,
+     "perYearUsd": 0.327
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.06815,
+     "perMonthUsd": 0.06815,
+     "perYearUsd": 0.8178000000000001
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.08185,
+     "perMonthUsd": 0.08185,
+     "perYearUsd": 0.9822000000000001
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.13625,
+     "perMonthUsd": 0.13625,
+     "perYearUsd": 1.6350000000000002
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.204375,
+     "perMonthUsd": 0.204375,
+     "perYearUsd": 2.4525
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.204375,
+     "perMonthUsd": 0.204375,
+     "perYearUsd": 2.4525
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.2725,
+     "perMonthUsd": 0.2725,
+     "perYearUsd": 3.2700000000000005
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.2725,
+     "perMonthUsd": 0.2725,
+     "perYearUsd": 3.2700000000000005
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.40875,
+     "perMonthUsd": 0.40875,
+     "perYearUsd": 4.905
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.40875,
+     "perMonthUsd": 0.40875,
+     "perYearUsd": 4.905
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.545,
+     "perMonthUsd": 0.545,
+     "perYearUsd": 6.540000000000001
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.545,
+     "perMonthUsd": 0.545,
+     "perYearUsd": 6.540000000000001
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.545,
+     "perMonthUsd": 0.545,
+     "perYearUsd": 6.540000000000001
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.8175,
+     "perMonthUsd": 0.8175,
+     "perYearUsd": 9.81
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.8175,
+     "perMonthUsd": 0.8175,
+     "perYearUsd": 9.81
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "long",
+     "perRequestUsd": 1.0898,
+     "perMonthUsd": 1.0898,
+     "perYearUsd": 13.0776
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 1.09,
+     "perMonthUsd": 1.09,
+     "perYearUsd": 13.080000000000002
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 1.09,
+     "perMonthUsd": 1.09,
+     "perYearUsd": 13.080000000000002
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 1.09,
+     "perMonthUsd": 1.09,
+     "perYearUsd": 13.080000000000002
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 1.3625,
+     "perMonthUsd": 1.3625,
+     "perYearUsd": 16.35
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 2.18,
+     "perMonthUsd": 2.18,
+     "perYearUsd": 26.160000000000004
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 2.18,
+     "perMonthUsd": 2.18,
+     "perYearUsd": 26.160000000000004
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 2.18,
+     "perMonthUsd": 2.18,
+     "perYearUsd": 26.160000000000004
+    }
+   ],
+   "minMonthlyUsd": 0.02725,
+   "maxMonthlyUsd": 2.18,
+   "spreadMultiple": 80.0,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s7_boundary_272001",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 272001,
+    "outputTokens": 100,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "long",
+     "perRequestUsd": 0.0544752,
+     "perMonthUsd": 0.0544752,
+     "perYearUsd": 0.6537024
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.06815025,
+     "perMonthUsd": 0.06815025,
+     "perYearUsd": 0.817803
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0818503,
+     "perMonthUsd": 0.0818503,
+     "perYearUsd": 0.9822036000000001
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.1362505,
+     "perMonthUsd": 0.1362505,
+     "perYearUsd": 1.635006
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.20437575,
+     "perMonthUsd": 0.20437575,
+     "perYearUsd": 2.452509
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.20437575,
+     "perMonthUsd": 0.20437575,
+     "perYearUsd": 2.452509
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.272501,
+     "perMonthUsd": 0.272501,
+     "perYearUsd": 3.270012
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.4087515,
+     "perMonthUsd": 0.4087515,
+     "perYearUsd": 4.905018
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.4087515,
+     "perMonthUsd": 0.4087515,
+     "perYearUsd": 4.905018
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "long",
+     "perRequestUsd": 0.544752,
+     "perMonthUsd": 0.544752,
+     "perYearUsd": 6.537024000000001
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.545002,
+     "perMonthUsd": 0.545002,
+     "perYearUsd": 6.540024
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.545002,
+     "perMonthUsd": 0.545002,
+     "perYearUsd": 6.540024
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.817503,
+     "perMonthUsd": 0.817503,
+     "perYearUsd": 9.810036
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.817503,
+     "perMonthUsd": 0.817503,
+     "perYearUsd": 9.810036
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "long",
+     "perRequestUsd": 1.089504,
+     "perMonthUsd": 1.089504,
+     "perYearUsd": 13.074048000000001
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "long",
+     "perRequestUsd": 1.089804,
+     "perMonthUsd": 1.089804,
+     "perYearUsd": 13.077648
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 1.090004,
+     "perMonthUsd": 1.090004,
+     "perYearUsd": 13.080048
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 1.090004,
+     "perMonthUsd": 1.090004,
+     "perYearUsd": 13.080048
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 1.090004,
+     "perMonthUsd": 1.090004,
+     "perYearUsd": 13.080048
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 1.362505,
+     "perMonthUsd": 1.362505,
+     "perYearUsd": 16.35006
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 2.180008,
+     "perMonthUsd": 2.180008,
+     "perYearUsd": 26.160096
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "long",
+     "perRequestUsd": 4.358016,
+     "perMonthUsd": 4.358016,
+     "perYearUsd": 52.296192000000005
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "long",
+     "perRequestUsd": 4.358016,
+     "perMonthUsd": 4.358016,
+     "perYearUsd": 52.296192000000005
+    }
+   ],
+   "minMonthlyUsd": 0.0544752,
+   "maxMonthlyUsd": 4.358016,
+   "spreadMultiple": 80.0,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s8_boundary_100000",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 100000,
+    "outputTokens": 0,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.01,
+     "perMonthUsd": 0.01,
+     "perYearUsd": 0.12
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.01,
+     "perMonthUsd": 0.01,
+     "perYearUsd": 0.12
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.025,
+     "perMonthUsd": 0.025,
+     "perYearUsd": 0.30000000000000004
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.03,
+     "perMonthUsd": 0.03,
+     "perYearUsd": 0.36
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.15,
+     "perMonthUsd": 0.15,
+     "perYearUsd": 1.7999999999999998
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.15,
+     "perMonthUsd": 0.15,
+     "perYearUsd": 1.7999999999999998
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.3,
+     "perMonthUsd": 0.3,
+     "perYearUsd": 3.5999999999999996
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.3,
+     "perMonthUsd": 0.3,
+     "perYearUsd": 3.5999999999999996
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.5,
+     "perMonthUsd": 0.5,
+     "perYearUsd": 6.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    }
+   ],
+   "minMonthlyUsd": 0.01,
+   "maxMonthlyUsd": 0.8,
+   "spreadMultiple": 80.0,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s9_boundary_100001",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 100001,
+    "outputTokens": 0,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.0100001,
+     "perMonthUsd": 0.0100001,
+     "perYearUsd": 0.1200012
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.02500025,
+     "perMonthUsd": 0.02500025,
+     "perYearUsd": 0.300003
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0300003,
+     "perMonthUsd": 0.0300003,
+     "perYearUsd": 0.3600036
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.0500005,
+     "perMonthUsd": 0.0500005,
+     "perYearUsd": 0.600006
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.07500075,
+     "perMonthUsd": 0.07500075,
+     "perYearUsd": 0.9000090000000001
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.07500075,
+     "perMonthUsd": 0.07500075,
+     "perYearUsd": 0.9000090000000001
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.100001,
+     "perMonthUsd": 0.100001,
+     "perYearUsd": 1.200012
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.100001,
+     "perMonthUsd": 0.100001,
+     "perYearUsd": 1.200012
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.1500015,
+     "perMonthUsd": 0.1500015,
+     "perYearUsd": 1.8000180000000001
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.1500015,
+     "perMonthUsd": 0.1500015,
+     "perYearUsd": 1.8000180000000001
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.200002,
+     "perMonthUsd": 0.200002,
+     "perYearUsd": 2.400024
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.200002,
+     "perMonthUsd": 0.200002,
+     "perYearUsd": 2.400024
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.200002,
+     "perMonthUsd": 0.200002,
+     "perYearUsd": 2.400024
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.200002,
+     "perMonthUsd": 0.200002,
+     "perYearUsd": 2.400024
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.300003,
+     "perMonthUsd": 0.300003,
+     "perYearUsd": 3.6000360000000002
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.300003,
+     "perMonthUsd": 0.300003,
+     "perYearUsd": 3.6000360000000002
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.400004,
+     "perMonthUsd": 0.400004,
+     "perYearUsd": 4.800048
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.400004,
+     "perMonthUsd": 0.400004,
+     "perYearUsd": 4.800048
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.400004,
+     "perMonthUsd": 0.400004,
+     "perYearUsd": 4.800048
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.500005,
+     "perMonthUsd": 0.500005,
+     "perYearUsd": 6.00006
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.800008,
+     "perMonthUsd": 0.800008,
+     "perYearUsd": 9.600096
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.800008,
+     "perMonthUsd": 0.800008,
+     "perYearUsd": 9.600096
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.800008,
+     "perMonthUsd": 0.800008,
+     "perYearUsd": 9.600096
+    }
+   ],
+   "minMonthlyUsd": 0.0100001,
+   "maxMonthlyUsd": 0.800008,
+   "spreadMultiple": 80.00000000000001,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s10_boundary_200000",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 200000,
+    "outputTokens": 0,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.02,
+     "perMonthUsd": 0.02,
+     "perYearUsd": 0.24
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.05,
+     "perMonthUsd": 0.05,
+     "perYearUsd": 0.6000000000000001
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.06,
+     "perMonthUsd": 0.06,
+     "perYearUsd": 0.72
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.15,
+     "perMonthUsd": 0.15,
+     "perYearUsd": 1.7999999999999998
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.15,
+     "perMonthUsd": 0.15,
+     "perYearUsd": 1.7999999999999998
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.3,
+     "perMonthUsd": 0.3,
+     "perYearUsd": 3.5999999999999996
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.3,
+     "perMonthUsd": 0.3,
+     "perYearUsd": 3.5999999999999996
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.6,
+     "perMonthUsd": 0.6,
+     "perYearUsd": 7.199999999999999
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.6,
+     "perMonthUsd": 0.6,
+     "perYearUsd": 7.199999999999999
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 1.0,
+     "perMonthUsd": 1.0,
+     "perYearUsd": 12.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 1.6,
+     "perMonthUsd": 1.6,
+     "perYearUsd": 19.200000000000003
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 1.6,
+     "perMonthUsd": 1.6,
+     "perYearUsd": 19.200000000000003
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 1.6,
+     "perMonthUsd": 1.6,
+     "perYearUsd": 19.200000000000003
+    }
+   ],
+   "minMonthlyUsd": 0.02,
+   "maxMonthlyUsd": 1.6,
+   "spreadMultiple": 80.0,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s11_boundary_200001",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 200001,
+    "outputTokens": 0,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.020000100000000003,
+     "perMonthUsd": 0.020000100000000003,
+     "perYearUsd": 0.24000120000000003
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.05000025,
+     "perMonthUsd": 0.05000025,
+     "perYearUsd": 0.6000030000000001
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.06000029999999999,
+     "perMonthUsd": 0.06000029999999999,
+     "perYearUsd": 0.7200035999999999
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.1000005,
+     "perMonthUsd": 0.1000005,
+     "perYearUsd": 1.2000060000000001
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.15000075,
+     "perMonthUsd": 0.15000075,
+     "perYearUsd": 1.8000089999999997
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.15000075,
+     "perMonthUsd": 0.15000075,
+     "perYearUsd": 1.8000089999999997
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.200001,
+     "perMonthUsd": 0.200001,
+     "perYearUsd": 2.4000120000000003
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.200001,
+     "perMonthUsd": 0.200001,
+     "perYearUsd": 2.4000120000000003
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.3000015,
+     "perMonthUsd": 0.3000015,
+     "perYearUsd": 3.6000179999999995
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.3000015,
+     "perMonthUsd": 0.3000015,
+     "perYearUsd": 3.6000179999999995
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.400002,
+     "perMonthUsd": 0.400002,
+     "perYearUsd": 4.8000240000000005
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.400002,
+     "perMonthUsd": 0.400002,
+     "perYearUsd": 4.8000240000000005
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.400002,
+     "perMonthUsd": 0.400002,
+     "perYearUsd": 4.8000240000000005
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.600003,
+     "perMonthUsd": 0.600003,
+     "perYearUsd": 7.200035999999999
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.600003,
+     "perMonthUsd": 0.600003,
+     "perYearUsd": 7.200035999999999
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.800004,
+     "perMonthUsd": 0.800004,
+     "perYearUsd": 9.600048000000001
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.800004,
+     "perMonthUsd": 0.800004,
+     "perYearUsd": 9.600048000000001
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "long",
+     "perRequestUsd": 0.800004,
+     "perMonthUsd": 0.800004,
+     "perYearUsd": 9.600048000000001
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.800004,
+     "perMonthUsd": 0.800004,
+     "perYearUsd": 9.600048000000001
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 1.000005,
+     "perMonthUsd": 1.000005,
+     "perYearUsd": 12.000060000000001
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 1.600008,
+     "perMonthUsd": 1.600008,
+     "perYearUsd": 19.200096000000002
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 1.600008,
+     "perMonthUsd": 1.600008,
+     "perYearUsd": 19.200096000000002
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 1.600008,
+     "perMonthUsd": 1.600008,
+     "perYearUsd": 19.200096000000002
+    }
+   ],
+   "minMonthlyUsd": 0.020000100000000003,
+   "maxMonthlyUsd": 1.600008,
+   "spreadMultiple": 79.99999999999999,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s12_zero_requests",
+   "inputs": {
+    "requests": 0,
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.0225,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00125,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.01,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00185,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    }
+   ],
+   "minMonthlyUsd": 0.0,
+   "maxMonthlyUsd": 0.0,
+   "spreadMultiple": 0,
+   "cheapestId": "claude-fable-5.2",
+   "priciestId": "gemini-helium"
+  },
+  {
+   "name": "s13_zero_tokens",
+   "inputs": {
+    "requests": 100,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    }
+   ],
+   "minMonthlyUsd": 0.0,
+   "maxMonthlyUsd": 0.0,
+   "spreadMultiple": 0,
+   "cheapestId": "claude-fable-5.2",
+   "priciestId": "gemini-helium"
+  },
+  {
+   "name": "s14_cache100",
+   "inputs": {
+    "requests": 1,
+    "inputTokens": 1000000,
+    "outputTokens": 0,
+    "cachedShare": 100,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "gpt-6-luna",
+     "tier": "long",
+     "perRequestUsd": 0.02,
+     "perMonthUsd": 0.02,
+     "perYearUsd": 0.24
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.025,
+     "perMonthUsd": 0.025,
+     "perYearUsd": 0.30000000000000004
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.03,
+     "perMonthUsd": 0.03,
+     "perYearUsd": 0.36
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "long",
+     "perRequestUsd": 0.05,
+     "perMonthUsd": 0.05,
+     "perYearUsd": 0.6000000000000001
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.075,
+     "perMonthUsd": 0.075,
+     "perYearUsd": 0.8999999999999999
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "long",
+     "perRequestUsd": 0.1,
+     "perMonthUsd": 0.1,
+     "perYearUsd": 1.2000000000000002
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.15,
+     "perMonthUsd": 0.15,
+     "perYearUsd": 1.7999999999999998
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "long",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.2,
+     "perMonthUsd": 0.2,
+     "perYearUsd": 2.4000000000000004
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.3,
+     "perMonthUsd": 0.3,
+     "perYearUsd": 3.5999999999999996
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "long",
+     "perRequestUsd": 0.4,
+     "perMonthUsd": 0.4,
+     "perYearUsd": 4.800000000000001
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.5,
+     "perMonthUsd": 0.5,
+     "perYearUsd": 6.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "long",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "long",
+     "perRequestUsd": 0.8,
+     "perMonthUsd": 0.8,
+     "perYearUsd": 9.600000000000001
+    }
+   ],
+   "minMonthlyUsd": 0.02,
+   "maxMonthlyUsd": 0.8,
+   "spreadMultiple": 40.0,
+   "cheapestId": "gpt-6-luna",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s15_big",
+   "inputs": {
+    "requests": 10000000,
+    "inputTokens": 32000,
+    "outputTokens": 8000,
+    "cachedShare": 25,
+    "batch": false,
+    "currency": "USD"
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00648,
+     "perMonthUsd": 64800.0,
+     "perYearUsd": 777600.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00648,
+     "perMonthUsd": 64800.0,
+     "perYearUsd": 777600.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0182,
+     "perMonthUsd": 182000.0,
+     "perYearUsd": 2184000.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.02744,
+     "perMonthUsd": 274400.0,
+     "perYearUsd": 3292800.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0486,
+     "perMonthUsd": 486000.0,
+     "perYearUsd": 5832000.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.0486,
+     "perMonthUsd": 486000.0,
+     "perYearUsd": 5832000.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0644,
+     "perMonthUsd": 644000.0,
+     "perYearUsd": 7728000.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0648,
+     "perMonthUsd": 648000.0,
+     "perYearUsd": 7776000.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.0966,
+     "perMonthUsd": 966000.0,
+     "perYearUsd": 11592000.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.0966,
+     "perMonthUsd": 966000.0,
+     "perYearUsd": 11592000.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.1288,
+     "perMonthUsd": 1288000.0,
+     "perYearUsd": 15456000.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.1288,
+     "perMonthUsd": 1288000.0,
+     "perYearUsd": 15456000.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.1288,
+     "perMonthUsd": 1288000.0,
+     "perYearUsd": 15456000.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.1456,
+     "perMonthUsd": 1456000.0,
+     "perYearUsd": 17472000.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.1932,
+     "perMonthUsd": 1932000.0,
+     "perYearUsd": 23184000.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.1944,
+     "perMonthUsd": 1944000.0,
+     "perYearUsd": 23328000.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.2576,
+     "perMonthUsd": 2576000.0,
+     "perYearUsd": 30912000.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.2576,
+     "perMonthUsd": 2576000.0,
+     "perYearUsd": 30912000.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.2576,
+     "perMonthUsd": 2576000.0,
+     "perYearUsd": 30912000.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.324,
+     "perMonthUsd": 3240000.0,
+     "perYearUsd": 38880000.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.5136,
+     "perMonthUsd": 5135999.999999999,
+     "perYearUsd": 61631999.999999985
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.5152,
+     "perMonthUsd": 5152000.0,
+     "perYearUsd": 61824000.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.5152,
+     "perMonthUsd": 5152000.0,
+     "perYearUsd": 61824000.0
+    }
+   ],
+   "minMonthlyUsd": 64800.0,
+   "maxMonthlyUsd": 5152000.0,
+   "spreadMultiple": 79.50617283950618,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s16_jpy",
+   "inputs": {
+    "requests": 10000,
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "cachedShare": 0,
+    "batch": false,
+    "currency": "JPY",
+    "fx": {
+     "JPY": 162,
+     "KRW": 1334
+    }
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 4.5,
+     "perYearUsd": 54.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.00045,
+     "perMonthUsd": 4.5,
+     "perYearUsd": 54.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00125,
+     "perMonthUsd": 12.5,
+     "perYearUsd": 150.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00185,
+     "perMonthUsd": 18.5,
+     "perYearUsd": 222.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.003375,
+     "perMonthUsd": 33.75,
+     "perYearUsd": 405.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0045,
+     "perMonthUsd": 45.0,
+     "perYearUsd": 540.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.00675,
+     "perMonthUsd": 67.5,
+     "perYearUsd": 810.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.009,
+     "perMonthUsd": 90.0,
+     "perYearUsd": 1080.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.01,
+     "perMonthUsd": 100.0,
+     "perYearUsd": 1200.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 135.0,
+     "perYearUsd": 1620.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.0135,
+     "perMonthUsd": 135.0,
+     "perYearUsd": 1620.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.018,
+     "perMonthUsd": 180.0,
+     "perYearUsd": 2160.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.0225,
+     "perMonthUsd": 225.0,
+     "perYearUsd": 2700.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.036,
+     "perMonthUsd": 360.0,
+     "perYearUsd": 4320.0
+    }
+   ],
+   "minMonthlyUsd": 4.5,
+   "maxMonthlyUsd": 360.0,
+   "spreadMultiple": 80.0,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s17_krw_custom_fx",
+   "inputs": {
+    "requests": 10000,
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "cachedShare": 75,
+    "batch": true,
+    "currency": "KRW",
+    "fx": {
+     "JPY": 162,
+     "KRW": 1400
+    }
+   },
+   "rows": [
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.0001575,
+     "perMonthUsd": 1.575,
+     "perYearUsd": 18.9
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 0.0001575,
+     "perMonthUsd": 1.575,
+     "perYearUsd": 18.9
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.00045625,
+     "perMonthUsd": 4.5625,
+     "perYearUsd": 54.75
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 0.0007225,
+     "perMonthUsd": 7.2250000000000005,
+     "perYearUsd": 86.7
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 0.00118125,
+     "perMonthUsd": 11.8125,
+     "perYearUsd": 141.75
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 0.00118125,
+     "perMonthUsd": 11.8125,
+     "perYearUsd": 141.75
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 0.0015375,
+     "perMonthUsd": 15.375,
+     "perYearUsd": 184.5
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 0.001575,
+     "perMonthUsd": 15.75,
+     "perYearUsd": 189.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 0.00230625,
+     "perMonthUsd": 23.0625,
+     "perYearUsd": 276.75
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 0.00230625,
+     "perMonthUsd": 23.0625,
+     "perYearUsd": 276.75
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.003075,
+     "perMonthUsd": 30.75,
+     "perYearUsd": 369.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.003075,
+     "perMonthUsd": 30.75,
+     "perYearUsd": 369.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 0.003075,
+     "perMonthUsd": 30.75,
+     "perYearUsd": 369.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 0.00365,
+     "perMonthUsd": 36.5,
+     "perYearUsd": 438.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 0.0046125,
+     "perMonthUsd": 46.125,
+     "perYearUsd": 553.5
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 0.004725,
+     "perMonthUsd": 47.25,
+     "perYearUsd": 567.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 0.00615,
+     "perMonthUsd": 61.5,
+     "perYearUsd": 738.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 0.00615,
+     "perMonthUsd": 61.5,
+     "perYearUsd": 738.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 0.00615,
+     "perMonthUsd": 61.5,
+     "perYearUsd": 738.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 0.007875,
+     "perMonthUsd": 78.75,
+     "perYearUsd": 945.0
+    },
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 0.01215,
+     "perMonthUsd": 121.5,
+     "perYearUsd": 1458.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0123,
+     "perMonthUsd": 123.0,
+     "perYearUsd": 1476.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 0.0123,
+     "perMonthUsd": 123.0,
+     "perYearUsd": 1476.0
+    }
+   ],
+   "minMonthlyUsd": 1.575,
+   "maxMonthlyUsd": 123.0,
+   "spreadMultiple": 78.0952380952381,
+   "cheapestId": "claude-haiku-5.5",
+   "priciestId": "gpt-6.3-astra"
+  },
+  {
+   "name": "s18_clamp",
+   "inputs": {
+    "requests": -5,
+    "inputTokens": -1,
+    "outputTokens": 1000000000000000.0,
+    "cachedShare": 150,
+    "batch": true,
+    "currency": "EUR"
+   },
+   "rows": [
+    {
+     "id": "claude-fable-5.2",
+     "tier": "short",
+     "perRequestUsd": 20000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-4.5",
+     "tier": "short",
+     "perRequestUsd": 2500000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-haiku-5.5",
+     "tier": "short",
+     "perRequestUsd": 250000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-4.8",
+     "tier": "short",
+     "perRequestUsd": 12500000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.5",
+     "tier": "short",
+     "perRequestUsd": 10000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-opus-5.6",
+     "tier": "short",
+     "perRequestUsd": 10000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-4.6",
+     "tier": "short",
+     "perRequestUsd": 7500000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.5",
+     "tier": "short",
+     "perRequestUsd": 5000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "claude-sonnet-5.6",
+     "tier": "short",
+     "perRequestUsd": 5000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6-luna",
+     "tier": "short",
+     "perRequestUsd": 250000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "tier": "short",
+     "perRequestUsd": 2500000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-astra",
+     "tier": "short",
+     "perRequestUsd": 20000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "tier": "short",
+     "perRequestUsd": 5000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "tier": "short",
+     "perRequestUsd": 20000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 750000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.1-pro-preview",
+     "tier": "short",
+     "perRequestUsd": 6000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.5-flash-lite",
+     "tier": "short",
+     "perRequestUsd": 1250000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.6-flash",
+     "tier": "short",
+     "perRequestUsd": 1875000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "tier": "short",
+     "perRequestUsd": 1875000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-carbon",
+     "tier": "short",
+     "perRequestUsd": 10000000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "tier": "short",
+     "perRequestUsd": 3750000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-4-neon",
+     "tier": "short",
+     "perRequestUsd": 7500000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    },
+    {
+     "id": "gemini-helium",
+     "tier": "short",
+     "perRequestUsd": 3750000.0,
+     "perMonthUsd": 0.0,
+     "perYearUsd": 0.0
+    }
+   ],
+   "minMonthlyUsd": 0.0,
+   "maxMonthlyUsd": 0.0,
+   "spreadMultiple": 0,
+   "cheapestId": "claude-fable-5.2",
+   "priciestId": "gemini-helium"
+  }
+ ],
+ "normalizeCases": [
+  {
+   "input": {
+    "requests": -5,
+    "inputTokens": -1,
+    "outputTokens": 1000000000000000.0,
+    "cachedShare": 150,
+    "currency": "EUR",
+    "fx": {
+     "JPY": 0
+    }
+   },
+   "expect": {
+    "requests": 0,
+    "inputTokens": 0,
+    "outputTokens": 1000000000000.0,
+    "cachedSharePct": 100,
+    "currency": "USD",
+    "JPY": 1,
+    "KRW": 1334
+   }
+  },
+  {
+   "input": {
+    "inputTokens": "abc",
+    "requests": null,
+    "cachedShare": "x",
+    "batch": 1
+   },
+   "expect": {
+    "requests": 10000,
+    "inputTokens": 2000,
+    "outputTokens": 500,
+    "cachedSharePct": 0,
+    "batch": true,
+    "currency": "USD",
+    "JPY": 162,
+    "KRW": 1334
+   }
+  },
+  {
+   "input": {
+    "requests": "2500",
+    "inputTokens": " 4000 ",
+    "outputTokens": 600,
+    "cachedShare": 25,
+    "currency": "JPY",
+    "fx": {
+     "JPY": "150.5"
+    }
+   },
+   "expect": {
+    "requests": 2500,
+    "inputTokens": 4000,
+    "outputTokens": 600,
+    "cachedSharePct": 25,
+    "currency": "JPY",
+    "JPY": 150.5,
+    "KRW": 1334
+   }
+  }
+ ]
+}

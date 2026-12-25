@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>LLM API 料金計算ツール｜GPT・Claude・Gemini のトークン費用を円で試算（2026年12月）</title>
+<meta name="description" content="GPT-6.3 Astra・Claude Fable 5.2・Gemini 4 Carbon など23モデルのAPI料金を、プロンプトキャッシュ・Batch API 50%割引・円換算に対応して試算できる無料ツール。2026年12月26日時点の公式料金で計算。登録不要、ブラウザ内だけで動作します。">
+<meta name="keywords" content="LLM API 料金 計算, AI API 料金 比較, ChatGPT API 料金 計算, Claude API 料金, Gemini API 料金, トークン 料金 計算, GPT-6.3 Astra 料金, Claude Fable 5.2, Gemini 4 Carbon, プロンプトキャッシュ, Batch API 割引, 円 換算">
+<link rel="canonical" href="https://alsdmsrb12.github.io/tokentally/ja/">
+<link rel="alternate" hreflang="en" href="https://alsdmsrb12.github.io/tokentally/">
+<link rel="alternate" hreflang="ja" href="https://alsdmsrb12.github.io/tokentally/ja/">
+<link rel="alternate" hreflang="ko" href="https://alsdmsrb12.github.io/tokentally/ko/">
+<link rel="alternate" hreflang="x-default" href="https://alsdmsrb12.github.io/tokentally/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokenTally">
+<meta property="og:title" content="LLM API 料金計算ツール｜23モデルを円で比較">
+<meta property="og:description" content="GPT・Claude・Gemini のAPI費用をトークン数から試算。プロンプトキャッシュ、Batch API 50%割引、円換算に対応。無料・登録不要。">
+<meta property="og:url" content="https://alsdmsrb12.github.io/tokentally/ja/">
+<meta property="og:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API 料金計算ツール｜23モデルを円で比較">
+<meta name="twitter:description" content="GPT・Claude・Gemini のAPI費用をトークン数から試算。プロンプトキャッシュ、Batch API 50%割引、円換算に対応。無料・登録不要。">
+<meta name="twitter:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tokentally.theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<meta name="google-adsense-account" content="ca-pub-2401042525579221">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2401042525579221" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TokenTally — LLM API 料金計算ツール","url":"https://alsdmsrb12.github.io/tokentally/ja/","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"GPT-6.3 Astra・Claude Fable 5.2・Gemini 4 Carbon など23モデルのAPI料金を、プロンプトキャッシュ・Batch API 50%割引・円換算に対応して試算できる無料ツール。2026年12月26日時点の公式料金で計算。登録不要、ブラウザ内だけで動作します。","featureList":["Compare 23 OpenAI, Anthropic and Google LLM API models","Prompt caching (cache-read) pricing","Batch API 50% discount toggle","Long-context pricing tiers","USD, JPY and KRW display"],"publisher":{"@type":"Organization","name":"TokenTally","url":"https://alsdmsrb12.github.io/tokentally/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"LLM API の料金はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"入力トークン×入力単価＋キャッシュ読込トークン×キャッシュ読込単価＋出力トークン×出力単価を出し、100万で割ってリクエスト数を掛けます。Batch API を使う場合はさらに半分にします。このツールは表の全モデルを同じ式で計算しています。"}},{"@type":"Question","name":"1,000リクエストの費用はどのくらい？","acceptedAnswer":{"@type":"Answer","text":"初期条件（1回あたり入力2,000・出力500トークン）では、1,000リクエストの費用は GPT-6 Luna や Claude Haiku 5.5 の約0.45ドルから、GPT-6.3 Astra・GPT-6.2 Astra・Claude Fable 5.2 の36ドルまで幅があります。キャッシュやバッチを使うと下がります。"}},{"@type":"Question","name":"一番安い LLM API はどれ？","acceptedAnswer":{"@type":"Answer","text":"通常の短い文脈では、GPT-6 Luna と Claude Haiku 5.5 が入力 $0.10／出力 $0.50（100万トークンあたり）で同額です。Gemini 3.1 Flash-Lite は $0.25／$1.50、Gemini 3.5 Flash-Lite は $0.30／$2.50 です。実際に安いモデルは、キャッシュの割合や出力の長さでも変わります。"}},{"@type":"Question","name":"プロンプトキャッシュでいくら節約できますか？","acceptedAnswer":{"@type":"Answer","text":"キャッシュからの読み込みは入力単価の一部で済みます。OpenAI の大半・Claude Opus 5.6／Sonnet 5.6・Gemini 4 は5%、Claude Haiku 5.5・GPT-6 Luna・Gemini 3.1 Flash-Lite は10%、Claude Fable 5.2 は2.5%です。キャッシュ読み込みのスライダーを動かすと効果がわかります。キャッシュの書き込み・保存料は含みません。"}},{"@type":"Question","name":"Batch API は本当に半額になりますか？","acceptedAnswer":{"@type":"Answer","text":"はい。OpenAI・Anthropic・Google はいずれも非同期のバッチ処理を50%割引にしています（結果は通常24時間以内）。Batch のスイッチをオンにすると全モデルのバッチ料金を確認できます。一部の特殊なモデルは対象外のことがあるため、計画前に公式ページで確認してください。"}},{"@type":"Question","name":"長文料金はいつ適用されますか？","acceptedAnswer":{"@type":"Answer","text":"1リクエストの入力がしきい値を超えると、そのリクエストの全トークンに割高な料金が適用されます。GPT系は272,000トークン超（例：GPT-6.3 Astra は $8／$40 から $16／$60）、Claude Haiku 5.5 は100,000超（$0.10／$0.50 が $0.50／$2.50）、Gemini 3.1 Pro Preview は200,000超（$2／$12 が $4／$18）です。ツールは自動で切り替え、「長文料金」の印を付けます。"}},{"@type":"Question","name":"プロンプトは何トークンくらい？","acceptedAnswer":{"@type":"Answer","text":"目安として、英語は約4文字で1トークン、日本語は1文字あたり約0.7〜1トークンです。Claude 4.7 以降のトークナイザーは同じ文章で約30%多く数えます。コード・URL・絵文字は変動が大きいため、正確な数は API の usage で確認してください。"}},{"@type":"Question","name":"料金は最新ですか？","acceptedAnswer":{"@type":"Answer","text":"2026年12月26日に各社の公式料金ページで確認しました。予定されている変更は上に記載のとおりで、Gemini 3.8 Flash と 3.6 Flash は2027年1月1日から倍になります。料金は頻繁に見直されるため、予算を決める前に公式ページで確認してください。"}},{"@type":"Question","name":"入力したデータは送信されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。このツールは静的ページで、計算はすべてブラウザ内の JavaScript で完結します。入力値はブラウザのローカルストレージにだけ保存され、次回訪問時に復元されます。どこにも送信されません。"}}]}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9 11.5h14M9 16h14M9 20.5h9" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="2.1" fill="var(--accent-ink)"/></svg>
+      <span>TokenTally<small>LLM 料金計算</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#calculator">計算ツール</a>
+      <a href="#how">計算方法</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <nav class="lang-switch" aria-label="Language"><a href="../" hreflang="en">English</a><a href="../ja/" aria-current="page" hreflang="ja">日本語</a><a href="../ko/" hreflang="ko">한국어</a></nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>無料・登録不要・ブラウザ内で完結</span>
+    <h1>LLM API 料金計算ツール</h1>
+    <p class="lead">OpenAI・Anthropic・Google の23モデルについて、月あたりの API 費用をトークン数から試算します。プロンプトキャッシュ、Batch API の50%割引、ドル・円・ウォン換算に対応。計算はすべてブラウザ内で行われ、入力した内容はどこにも送信されません。</p>
+    <p class="hero-note">米ドル建ての標準料金（100万トークンあたり）を、2026年12月26日に各社公式料金ページで確認したものです。</p>
+  </section>
+
+  <section class="calc-grid" id="calculator" aria-label="利用量を入力">
+    <form class="card panel" id="inputPanel" autocomplete="off" onsubmit="return false;">
+      <h2 class="panel-title">利用量を入力</h2>
+      <p class="panel-sub">数字を変えると、結果はその場で更新されます。</p>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="req">月のリクエスト数</label></div>
+        <input class="num-input" id="req" name="req" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="10000">
+        <div class="chips"><button type="button" class="chip" data-set="requests" data-val="1000" aria-pressed="false">1K</button><button type="button" class="chip" data-set="requests" data-val="10000" aria-pressed="false">10K</button><button type="button" class="chip" data-set="requests" data-val="100000" aria-pressed="false">100K</button><button type="button" class="chip" data-set="requests" data-val="1000000" aria-pressed="false">1000K</button></div>
+        <p class="field-hint">1か月に API を呼び出す回数。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="inTok">1リクエストあたりの入力トークン</label></div>
+        <input class="num-input" id="inTok" name="inTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="2000">
+        <div class="chips"><button type="button" class="chip" data-set="inputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="inputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="inputTokens" data-val="8000" aria-pressed="false">8K</button><button type="button" class="chip" data-set="inputTokens" data-val="32000" aria-pressed="false">32K</button></div>
+        <p class="field-hint">システムプロンプト＋文脈＋ユーザーのメッセージ。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="outTok">1リクエストあたりの出力トークン</label></div>
+        <input class="num-input" id="outTok" name="outTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="500">
+        <div class="chips"><button type="button" class="chip" data-set="outputTokens" data-val="200" aria-pressed="false">200</button><button type="button" class="chip" data-set="outputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="outputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="outputTokens" data-val="8000" aria-pressed="false">8K</button></div>
+        <p class="field-hint">回答のトークン数（推論・思考トークンを含む）。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="cache">キャッシュ済み入力の割合</label></div>
+        <div class="range-row">
+          <input id="cache" name="cache" type="range" min="0" max="100" step="5" value="0">
+          <output class="range-val" id="cacheVal" for="cache">0%</output>
+        </div>
+        <p class="field-hint">入力のうちプロンプトキャッシュから読み込む割合。割安なキャッシュ読み込み単価で計算されます。</p>
+      </div>
+
+      <div class="field">
+        <label class="switch" for="batch">
+          <input id="batch" name="batch" type="checkbox">
+          <span class="track" aria-hidden="true"></span>
+          <span class="switch-text">Batch API（50%オフ）<small>急がない処理向け。通常24時間以内に結果が返ります。</small></span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom:8px">
+        <div class="field-head"><span class="field-label">表示通貨</span></div>
+        <div class="seg" id="currency" role="group" aria-label="表示通貨">
+          <button type="button" data-cur="USD" aria-pressed="false">USD</button>
+          <button type="button" data-cur="JPY" aria-pressed="false">JPY</button>
+          <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+        </div>
+        <div class="fx-wrap" id="fxWrap" hidden>
+          <div class="fx-line"><label for="fx">1 USD =</label><input class="num-input" id="fx" type="number" inputmode="decimal" min="1" step="0.01" value="162"><span id="fxCur">JPY</span></div>
+        </div>
+      </div>
+
+      <button class="link-btn" id="reset" type="button">初期値に戻す</button>
+    </form>
+
+    <section class="card panel" aria-live="polite">
+      <div class="results-head">
+        <div>
+          <h2 class="panel-title">23モデルの月額費用</h2>
+          <p class="panel-sub" style="margin-bottom:0">安い順に並んでいます。単価は100万トークンあたりの米ドル、費用は選択した通貨で表示します。</p>
+        </div>
+      </div>
+      <p class="summary-line" id="summaryLine" style="margin-top:14px">月 <strong>10,000</strong> 回、1回あたり入力 <strong>2,000</strong> トークン・出力 <strong>500</strong> トークンの場合、23 モデルの月額は <strong>¥729</strong>〜<strong>¥58,320</strong> です。</p>
+      <div class="stat-grid">
+        <div class="stat best"><div class="k">月額が最も安いモデル</div><div class="v" id="statBestVal">—</div><div class="s" id="statBestSub"></div></div>
+        <div class="stat"><div class="k">月額が最も高いモデル</div><div class="v" id="statHighVal">—</div><div class="s" id="statHighSub"></div></div>
+        <div class="stat"><div class="k">最安と最高の差</div><div class="v" id="statSpreadVal">—</div><div class="s" id="statSpreadSub"></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-chips" id="providerChips" role="group" aria-label="Provider filter">
+          <button type="button" class="chip" data-provider="all" aria-pressed="true">すべて (23)</button>
+          <button type="button" class="chip" data-provider="openai" aria-pressed="false">OpenAI (5)</button>
+          <button type="button" class="chip" data-provider="anthropic" aria-pressed="false">Anthropic (9)</button>
+          <button type="button" class="chip" data-provider="google" aria-pressed="false">Google (9)</button>
+        </div>
+        <div class="sort-wrap">
+          <span class="sr-only" id="tableCount"></span>
+          <label for="sort">並び替え</label>
+          <select id="sort" class="select">
+            <option value="monthly">月額が安い順</option>
+            <option value="input">入力単価</option>
+            <option value="output">出力単価</option>
+            <option value="name">名前順</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th scope="col">モデル</th>
+              <th scope="col" class="col-rate">入力 / 100万</th>
+              <th scope="col" class="col-rate">キャッシュ読込 / 100万</th>
+              <th scope="col" class="col-rate">出力 / 100万</th>
+              <th scope="col">1回あたり</th>
+              <th scope="col">月額</th>
+              <th scope="col" class="col-year">年額</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"><tr class="prov-anthropic is-cheapest" data-model="claude-haiku-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span><span class="badge best">最安</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">¥0</td><td class="num cost-cell"><span class="v">¥729</span><span class="bar" style="width:2%"></span></td><td class="num col-year">¥8,748</td></tr><tr class="prov-openai" data-model="gpt-6-luna"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">¥0</td><td class="num cost-cell"><span class="v">¥729</span><span class="bar" style="width:2%"></span></td><td class="num col-year">¥8,748</td></tr><tr class="prov-google" data-model="gemini-3.1-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.25</td><td class="num rate-cell col-rate">$0.025</td><td class="num rate-cell col-rate">$1.50</td><td class="num">¥0</td><td class="num cost-cell"><span class="v">¥2,025</span><span class="bar" style="width:3%"></span></td><td class="num col-year">¥24,300</td></tr><tr class="prov-google" data-model="gemini-3.5-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$0.03</td><td class="num rate-cell col-rate">$2.50</td><td class="num">¥0</td><td class="num cost-cell"><span class="v">¥2,997</span><span class="bar" style="width:5%"></span></td><td class="num col-year">¥35,964</td></tr><tr class="prov-google" data-model="gemini-3.6-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥5,468</span><span class="bar" style="width:9%"></span></td><td class="num col-year">¥65,610</td></tr><tr class="prov-google" data-model="gemini-3.8-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥5,468</span><span class="bar" style="width:9%"></span></td><td class="num col-year">¥65,610</td></tr><tr class="prov-anthropic" data-model="claude-haiku-4.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$5.00</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥7,290</span><span class="bar" style="width:12%"></span></td><td class="num col-year">¥87,480</td></tr><tr class="prov-openai" data-model="gpt-6.1-terra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.05</td><td class="num rate-cell col-rate">$5.00</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥7,290</span><span class="bar" style="width:12%"></span></td><td class="num col-year">¥87,480</td></tr><tr class="prov-google" data-model="gemini-4-hydrogen"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥10,935</span><span class="bar" style="width:19%"></span></td><td class="num col-year">¥131,220</td></tr><tr class="prov-google" data-model="gemini-helium"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥10,935</span><span class="bar" style="width:19%"></span></td><td class="num col-year">¥131,220</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥14,580</span><span class="bar" style="width:25%"></span></td><td class="num col-year">¥174,960</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥14,580</span><span class="bar" style="width:25%"></span></td><td class="num col-year">¥174,960</td></tr><tr class="prov-openai" data-model="gpt-6.2-sol"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">¥1</td><td class="num cost-cell"><span class="v">¥14,580</span><span class="bar" style="width:25%"></span></td><td class="num col-year">¥174,960</td></tr><tr class="prov-google" data-model="gemini-3.1-pro-preview"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$12.00</td><td class="num">¥2</td><td class="num cost-cell"><span class="v">¥16,200</span><span class="bar" style="width:28%"></span></td><td class="num col-year">¥194,400</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-4.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$15.00</td><td class="num">¥2</td><td class="num cost-cell"><span class="v">¥21,870</span><span class="bar" style="width:38%"></span></td><td class="num col-year">¥262,440</td></tr><tr class="prov-google" data-model="gemini-4-neon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.15</td><td class="num rate-cell col-rate">$15.00</td><td class="num">¥2</td><td class="num cost-cell"><span class="v">¥21,870</span><span class="bar" style="width:38%"></span></td><td class="num col-year">¥262,440</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">¥3</td><td class="num cost-cell"><span class="v">¥29,160</span><span class="bar" style="width:50%"></span></td><td class="num col-year">¥349,920</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">¥3</td><td class="num cost-cell"><span class="v">¥29,160</span><span class="bar" style="width:50%"></span></td><td class="num col-year">¥349,920</td></tr><tr class="prov-google" data-model="gemini-4-carbon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">¥3</td><td class="num cost-cell"><span class="v">¥29,160</span><span class="bar" style="width:50%"></span></td><td class="num col-year">¥349,920</td></tr><tr class="prov-anthropic" data-model="claude-opus-4.8"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td class="num rate-cell col-rate">$5.00</td><td class="num rate-cell col-rate">$0.50</td><td class="num rate-cell col-rate">$25.00</td><td class="num">¥4</td><td class="num cost-cell"><span class="v">¥36,450</span><span class="bar" style="width:62%"></span></td><td class="num col-year">¥437,400</td></tr><tr class="prov-anthropic" data-model="claude-fable-5.2"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$40.00</td><td class="num">¥6</td><td class="num cost-cell"><span class="v">¥58,320</span><span class="bar" style="width:100%"></span></td><td class="num col-year">¥699,840</td></tr><tr class="prov-openai" data-model="gpt-6.2-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">¥6</td><td class="num cost-cell"><span class="v">¥58,320</span><span class="bar" style="width:100%"></span></td><td class="num col-year">¥699,840</td></tr><tr class="prov-openai" data-model="gpt-6.3-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">¥6</td><td class="num cost-cell"><span class="v">¥58,320</span><span class="bar" style="width:100%"></span></td><td class="num col-year">¥699,840</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>表の見方：</strong> 入力・キャッシュ読込・出力の単価は100万トークンあたりの米ドルです。<strong>長文料金</strong> の印が付いた行は、1リクエストの入力がしきい値を超えたため、リクエスト全体に割高な長文料金が適用されています。キャッシュ書き込み・保存料、ツール利用料（Web検索など）、画像・音声トークン、税金、個別割引は含みません。Batch は3社とも50%割引として計算しています。</p>
+    </section>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <p class="kicker">料金データ</p>
+      <h2>モデル別料金（100万トークンあたり・米ドル）</h2>
+      <p>各社の公式料金ページから2026年12月26日に取得した標準料金です。下記の全モデルで Batch API の50%割引が利用できます。</p>
+    </div>
+    <div class="card table-card" style="margin-top:14px">
+      <div class="static-wrap"><table class="static-table"><thead><tr><th>モデル</th><th>提供元</th><th>入力</th><th>キャッシュ読込</th><th>出力</th><th>長文料金（しきい値超）</th></tr></thead><tbody><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td>OpenAI</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td>272K+: $4.00 / $15.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td>OpenAI</td><td>$1.00</td><td>$0.05</td><td>$5.00</td><td>272K+: $2.00 / $7.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td>OpenAI</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>272K+: $0.20 / $0.75</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td>Anthropic</td><td>$8.00</td><td>$0.20</td><td>$40.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span></div></td><td>Anthropic</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>100K+: $0.50 / $2.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td>Anthropic</td><td>$3.00</td><td>$0.30</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td>Anthropic</td><td>$5.00</td><td>$0.50</td><td>$25.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td>Anthropic</td><td>$1.00</td><td>$0.10</td><td>$5.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td>Google</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td>Google</td><td>$3.00</td><td>$0.15</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td>Google</td><td>$0.30</td><td>$0.03</td><td>$2.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td>Google</td><td>$0.25</td><td>$0.025</td><td>$1.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td>Google</td><td>$2.00</td><td>$0.20</td><td>$12.00</td><td>200K+: $4.00 / $18.00</td></tr></tbody></table></div>
+    </div>
+    <p class="table-note"><strong>予定されている変更：</strong> Gemini 3.8 Flash と 3.6 Flash は2027年1月1日から入力 $1.50／出力 $7.50（キャッシュ読込 $0.15）に値上げされます。2027年1月12日からは Gemini 4 系のキャッシュ書き込みが入力単価の1.25倍になります。また Claude 4.7 以降のトークナイザーは、同じ文章でも従来モデルより約30%多くトークンを数えます。出典：OpenAI API Pricing／Claude Platform Pricing／Gemini Developer API Pricing。</p>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="kicker">計算方法</p>
+      <h2>LLM API の料金はこう計算します</h2>
+      <p>このツールの23モデルはすべて、トークン単位の従量課金です。入力と出力で単価が異なり、キャッシュから読み込んだ入力は割安な単価になります。計算式は全モデル共通です。</p>
+    </div>
+    <pre class="formula" aria-label="formula">1リクエストの費用 = （ キャッシュ外の入力トークン × 入力単価
+                 ＋ キャッシュ読込トークン × キャッシュ読込単価
+                 ＋ 出力トークン         × 出力単価 ）÷ 100万
+                 × Batch API 利用時は 0.5
+
+月額 = 1リクエストの費用 × 月のリクエスト数</pre>
+    <ul class="prose"><li><strong>入力トークン</strong> には、システムプロンプト、会話履歴、検索した文脈、ユーザーのメッセージが含まれます。</li>
+<li><strong>出力トークン</strong> には推論・思考トークンも含まれ、出力単価で課金されます。</li>
+<li><strong>プロンプトキャッシュ</strong>：キャッシュから読む入力はキャッシュ読込単価で課金されます。多くのモデルで入力単価の5〜10%（Claude Fable 5.2 は2.5%）です。キャッシュ書き込みと保存料は含みません。</li>
+<li><strong>長文料金</strong>：入力がしきい値を超えると、リクエスト全体に長文料金が適用されます。GPT系は272,000トークン超、Claude Haiku 5.5 は100,000超、Gemini 3.1 Pro Preview は200,000超。それ以外のモデルは単一料金です。</li>
+<li><strong>Batch API</strong>：3社とも非同期のバッチ処理は50%割引です。</li>
+<li><strong>通貨換算</strong>：円・ウォンは編集できる参考レートで換算しています。カード会社のレートや手数料とは異なります。</li></ul>
+  </section>
+
+  <section class="section" id="save">
+    <div class="section-head">
+      <p class="kicker">コスト管理</p>
+      <h2>API 代を下げる6つの方法</h2>
+    </div>
+    <div class="feature-grid"><div class="feature"><div class="num">1</div><h3>プロンプトキャッシュを使う</h3><p>繰り返す部分（システムプロンプト、ツール定義、資料）を前にまとめ、毎回同じ内容にする。2回目以降は入力単価ではなくキャッシュ読込単価で課金されます。</p></div>
+<div class="feature"><div class="num">2</div><h3>待てる処理はバッチに回す</h3><p>夜間の要約、過去データの一括処理、評価などは、Batch API なら3社とも半額です。</p></div>
+<div class="feature"><div class="num">3</div><h3>用途でモデルを分ける</h3><p>分類や抽出は GPT-6 Luna、Claude Haiku 5.5、Gemini 3.1 Flash-Lite などの低価格モデルへ。最上位モデルは本当に必要な処理だけに使う。</p></div>
+<div class="feature"><div class="num">4</div><h3>出力トークンを抑える</h3><p>上位モデルは出力単価が入力単価の4〜5倍です。最大出力トークンの設定や、くどい指示文の見直しは、モデルを替えるより効くことがあります。</p></div>
+<div class="feature"><div class="num">5</div><h3>長文しきい値に注意する</h3><p>GPTは272K、Claude Haiku 5.5 は100K、Gemini 3.1 Pro Preview は200Kを超えると、リクエスト全体が割高になります。渡す文脈を削れるときは削る。</p></div>
+<div class="feature"><div class="num">6</div><h3>思考トークンを数える</h3><p>推論モデルの思考トークンは出力として課金されます。冗長なら推論量（reasoning effort）を下げるか上限を設けます。</p></div></div>
+  </section>
+
+  <section class="section" id="tokens">
+    <div class="section-head">
+      <p class="kicker">トークンの目安</p>
+      <h2>文章は何トークンになる？</h2>
+    </div>
+    <div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="feature"><h3>英語</h3><p>およそ4文字で1トークン（約0.75語）。</p></div>
+<div class="feature"><h3>日本語</h3><p>1文字あたり約0.7〜1トークン。同じ内容の英語より1.4〜2倍ほど多くなります。</p></div>
+<div class="feature"><h3>Claude 4.7 以降</h3><p>同じ文章でも従来モデルより約30%多くトークンを数えます。</p></div>
+<div class="feature"><h3>コード・URL・絵文字</h3><p>変動が大きいため、正確な数は API レスポンスの usage で確認してください。</p></div></div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="kicker">よくある質問</p>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq-list"><details class="faq"><summary>LLM API の料金はどう計算しますか？</summary><div class="faq-a"><p>入力トークン×入力単価＋キャッシュ読込トークン×キャッシュ読込単価＋出力トークン×出力単価を出し、100万で割ってリクエスト数を掛けます。Batch API を使う場合はさらに半分にします。このツールは表の全モデルを同じ式で計算しています。</p></div></details>
+<details class="faq"><summary>1,000リクエストの費用はどのくらい？</summary><div class="faq-a"><p>初期条件（1回あたり入力2,000・出力500トークン）では、1,000リクエストの費用は GPT-6 Luna や Claude Haiku 5.5 の約0.45ドルから、GPT-6.3 Astra・GPT-6.2 Astra・Claude Fable 5.2 の36ドルまで幅があります。キャッシュやバッチを使うと下がります。</p></div></details>
+<details class="faq"><summary>一番安い LLM API はどれ？</summary><div class="faq-a"><p>通常の短い文脈では、GPT-6 Luna と Claude Haiku 5.5 が入力 $0.10／出力 $0.50（100万トークンあたり）で同額です。Gemini 3.1 Flash-Lite は $0.25／$1.50、Gemini 3.5 Flash-Lite は $0.30／$2.50 です。実際に安いモデルは、キャッシュの割合や出力の長さでも変わります。</p></div></details>
+<details class="faq"><summary>プロンプトキャッシュでいくら節約できますか？</summary><div class="faq-a"><p>キャッシュからの読み込みは入力単価の一部で済みます。OpenAI の大半・Claude Opus 5.6／Sonnet 5.6・Gemini 4 は5%、Claude Haiku 5.5・GPT-6 Luna・Gemini 3.1 Flash-Lite は10%、Claude Fable 5.2 は2.5%です。キャッシュ読み込みのスライダーを動かすと効果がわかります。キャッシュの書き込み・保存料は含みません。</p></div></details>
+<details class="faq"><summary>Batch API は本当に半額になりますか？</summary><div class="faq-a"><p>はい。OpenAI・Anthropic・Google はいずれも非同期のバッチ処理を50%割引にしています（結果は通常24時間以内）。Batch のスイッチをオンにすると全モデルのバッチ料金を確認できます。一部の特殊なモデルは対象外のことがあるため、計画前に公式ページで確認してください。</p></div></details>
+<details class="faq"><summary>長文料金はいつ適用されますか？</summary><div class="faq-a"><p>1リクエストの入力がしきい値を超えると、そのリクエストの全トークンに割高な料金が適用されます。GPT系は272,000トークン超（例：GPT-6.3 Astra は $8／$40 から $16／$60）、Claude Haiku 5.5 は100,000超（$0.10／$0.50 が $0.50／$2.50）、Gemini 3.1 Pro Preview は200,000超（$2／$12 が $4／$18）です。ツールは自動で切り替え、「長文料金」の印を付けます。</p></div></details>
+<details class="faq"><summary>プロンプトは何トークンくらい？</summary><div class="faq-a"><p>目安として、英語は約4文字で1トークン、日本語は1文字あたり約0.7〜1トークンです。Claude 4.7 以降のトークナイザーは同じ文章で約30%多く数えます。コード・URL・絵文字は変動が大きいため、正確な数は API の usage で確認してください。</p></div></details>
+<details class="faq"><summary>料金は最新ですか？</summary><div class="faq-a"><p>2026年12月26日に各社の公式料金ページで確認しました。予定されている変更は上に記載のとおりで、Gemini 3.8 Flash と 3.6 Flash は2027年1月1日から倍になります。料金は頻繁に見直されるため、予算を決める前に公式ページで確認してください。</p></div></details>
+<details class="faq"><summary>入力したデータは送信されますか？</summary><div class="faq-a"><p>いいえ。このツールは静的ページで、計算はすべてブラウザ内の JavaScript で完結します。入力値はブラウザのローカルストレージにだけ保存され、次回訪問時に復元されます。どこにも送信されません。</p></div></details></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>TokenTally</h4>
+        <p class="disclaimer">TokenTally は、開発者・経営者・財務担当者のための無料・独立の LLM API 料金計算ツールです。OpenAI・Anthropic・Google とは提携していません。表示は定価ベースの概算です。契約や予算の判断の前に、請求書または各社公式の料金ページでご確認ください。</p>
+      </div>
+      <div>
+        <h4>料金の出典</h4>
+        <ul>
+          <li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener nofollow" target="_blank">OpenAI API Pricing</a></li>
+          <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener nofollow" target="_blank">Claude Platform Pricing</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener nofollow" target="_blank">Gemini Developer API Pricing</a></li>
+        </ul>
+        <p style="margin-top:8px">2026年12月26日確認。</p>
+      </div>
+      <div>
+        <h4>言語</h4>
+        <ul><li><a href="../" hreflang="en">English</a></li><li><a href="../ja/" hreflang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko">한국어</a></li></ul>
+        <h4 style="margin-top:14px">このページ</h4>
+        <ul>
+          <li><a href="#calculator">計算ツール</a></li>
+          <li><a href="#how">計算方法</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TokenTally · 概算であり、請求額を保証するものではありません。</span>
+      <span>Prices verified 2026-12-26</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.TT_LOCALE = "ja";
+window.TT_DEFAULT_CURRENCY = "JPY";
+</script>
+<script src="../assets/prices.js"></script>
+<script src="../assets/calc.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

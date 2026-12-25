@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>LLM API Cost Calculator — OpenAI, Claude &amp; Gemini Token Pricing (2026)</title>
+<meta name="description" content="Free LLM API cost calculator. Estimate monthly spend for GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon and 19 more models — with prompt caching, Batch API discounts and USD / JPY / KRW. Prices verified Dec 26, 2026.">
+<meta name="keywords" content="LLM API cost calculator, OpenAI API pricing calculator, Claude API cost calculator, Gemini API pricing calculator, token cost calculator, GPT-6.3 Astra pricing, Claude Fable 5.2 price, Gemini 4 Carbon price, prompt caching calculator, Batch API discount">
+<link rel="canonical" href="https://alsdmsrb12.github.io/tokentally/">
+<link rel="alternate" hreflang="en" href="https://alsdmsrb12.github.io/tokentally/">
+<link rel="alternate" hreflang="ja" href="https://alsdmsrb12.github.io/tokentally/ja/">
+<link rel="alternate" hreflang="ko" href="https://alsdmsrb12.github.io/tokentally/ko/">
+<link rel="alternate" hreflang="x-default" href="https://alsdmsrb12.github.io/tokentally/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokenTally">
+<meta property="og:title" content="LLM API Cost Calculator — 23 models, cache &amp; batch pricing">
+<meta property="og:description" content="See what your AI workload costs on OpenAI, Anthropic and Google models. Prompt caching, Batch API 50% discount, USD/JPY/KRW. Free and instant.">
+<meta property="og:url" content="https://alsdmsrb12.github.io/tokentally/">
+<meta property="og:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API Cost Calculator — 23 models, cache &amp; batch pricing">
+<meta name="twitter:description" content="See what your AI workload costs on OpenAI, Anthropic and Google models. Prompt caching, Batch API 50% discount, USD/JPY/KRW. Free and instant.">
+<meta name="twitter:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tokentally.theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<meta name="google-adsense-account" content="ca-pub-2401042525579221">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2401042525579221" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TokenTally — LLM API cost calculator","url":"https://alsdmsrb12.github.io/tokentally/","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free LLM API cost calculator. Estimate monthly spend for GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon and 19 more models — with prompt caching, Batch API discounts and USD / JPY / KRW. Prices verified Dec 26, 2026.","featureList":["Compare 23 OpenAI, Anthropic and Google LLM API models","Prompt caching (cache-read) pricing","Batch API 50% discount toggle","Long-context pricing tiers","USD, JPY and KRW display"],"publisher":{"@type":"Organization","name":"TokenTally","url":"https://alsdmsrb12.github.io/tokentally/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How do I calculate LLM API cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply input tokens by the input price, cached input tokens by the cache-read price, and output tokens by the output price; divide by 1,000,000 and multiply by the number of requests. If you use the Batch API, halve the result. That is exactly what this calculator does for every model in the table."}},{"@type":"Question","name":"How much does 1,000 requests cost?","acceptedAnswer":{"@type":"Answer","text":"At the default workload of 2,000 input and 500 output tokens per request, 1,000 requests cost from about $0.45 on GPT-6 Luna or Claude Haiku 5.5 up to $36 on GPT-6.3 Astra, GPT-6.2 Astra or Claude Fable 5.2 at standard rates. Caching and batch discounts lower those figures."}},{"@type":"Question","name":"Which LLM API is the cheapest?","acceptedAnswer":{"@type":"Answer","text":"At standard short-context rates, GPT-6 Luna and Claude Haiku 5.5 tie at $0.10 input / $0.50 output per 1M tokens. Gemini 3.1 Flash-Lite is $0.25 / $1.50 and Gemini 3.5 Flash-Lite is $0.30 / $2.50. The cheapest model for your workload also depends on how much input you cache and how long your outputs are."}},{"@type":"Question","name":"How much does prompt caching save?","acceptedAnswer":{"@type":"Answer","text":"Cache reads are billed at a fraction of the input price: 5% on most OpenAI models, Claude Opus 5.6, Claude Sonnet 5.6 and Gemini 4 models; 10% on Claude Haiku 5.5, GPT-6 Luna and Gemini 3.1 Flash-Lite; and 2.5% on Claude Fable 5.2. Move the cached-input slider to see the effect. Cache writes and storage fees are not included in this estimate."}},{"@type":"Question","name":"Does the Batch API really cut the price in half?","acceptedAnswer":{"@type":"Answer","text":"Yes. OpenAI, Anthropic and Google all discount asynchronous batch jobs by 50%, and results usually arrive within 24 hours. Turn on the Batch API switch to see batch pricing for every model. Some special models are not available for batch processing, so confirm on the provider's pricing page before planning around it."}},{"@type":"Question","name":"When does a long-context rate apply?","acceptedAnswer":{"@type":"Answer","text":"When a single request exceeds the model's threshold, the higher rate applies to all tokens in that request: GPT models above 272,000 input tokens (GPT-6.3 Astra goes from $8 / $40 to $16 / $60 per 1M), Claude Haiku 5.5 above 100,000 tokens ($0.10 / $0.50 becomes $0.50 / $2.50) and Gemini 3.1 Pro Preview above 200,000 tokens ($2 / $12 becomes $4 / $18). The calculator switches automatically and marks the row Long context."}},{"@type":"Question","name":"How many tokens is my prompt?","acceptedAnswer":{"@type":"Answer","text":"As a rough guide, English is about 4 characters per token and Japanese is roughly 0.7–1 token per character. Claude 4.7 and later models use a newer tokenizer that produces about 30% more tokens for the same text. Code, URLs and emoji vary widely, so check the usage field in the API response for exact counts."}},{"@type":"Question","name":"Are these prices current?","acceptedAnswer":{"@type":"Answer","text":"Prices were verified on December 26, 2026 from each provider's official pricing page. Known scheduled changes are listed above — Gemini 3.8 Flash and 3.6 Flash double on January 1, 2027. Providers change prices often, so confirm on the official page before committing to a budget."}},{"@type":"Question","name":"Is my data sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator is a static page: all calculations run in your browser with JavaScript, and your inputs are kept only in your browser's local storage so they are restored on your next visit. Nothing is uploaded."}}]}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9 11.5h14M9 16h14M9 20.5h9" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="2.1" fill="var(--accent-ink)"/></svg>
+      <span>TokenTally<small>LLM cost calculator</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <nav class="lang-switch" aria-label="Language"><a href="./" aria-current="page" hreflang="en">English</a><a href="ja/" hreflang="ja">日本語</a><a href="ko/" hreflang="ko">한국어</a></nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>Free · No sign-up · Runs in your browser</span>
+    <h1>LLM API cost calculator</h1>
+    <p class="lead">Estimate what your AI workload costs on OpenAI, Anthropic and Google models — with prompt caching, Batch API discounts, and USD / JPY / KRW conversion. Every calculation runs in your browser; nothing you type is sent anywhere.</p>
+    <p class="hero-note">Standard list prices in USD per 1M tokens, verified December 26, 2026 against each provider&#x27;s official pricing page.</p>
+  </section>
+
+  <section class="calc-grid" id="calculator" aria-label="Your workload">
+    <form class="card panel" id="inputPanel" autocomplete="off" onsubmit="return false;">
+      <h2 class="panel-title">Your workload</h2>
+      <p class="panel-sub">Change any number — the table updates instantly.</p>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="req">Requests per month</label></div>
+        <input class="num-input" id="req" name="req" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="10000">
+        <div class="chips"><button type="button" class="chip" data-set="requests" data-val="1000" aria-pressed="false">1K</button><button type="button" class="chip" data-set="requests" data-val="10000" aria-pressed="false">10K</button><button type="button" class="chip" data-set="requests" data-val="100000" aria-pressed="false">100K</button><button type="button" class="chip" data-set="requests" data-val="1000000" aria-pressed="false">1000K</button></div>
+        <p class="field-hint">Total API calls in a month.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="inTok">Input tokens per request</label></div>
+        <input class="num-input" id="inTok" name="inTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="2000">
+        <div class="chips"><button type="button" class="chip" data-set="inputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="inputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="inputTokens" data-val="8000" aria-pressed="false">8K</button><button type="button" class="chip" data-set="inputTokens" data-val="32000" aria-pressed="false">32K</button></div>
+        <p class="field-hint">System prompt + context + user message.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="outTok">Output tokens per request</label></div>
+        <input class="num-input" id="outTok" name="outTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="500">
+        <div class="chips"><button type="button" class="chip" data-set="outputTokens" data-val="200" aria-pressed="false">200</button><button type="button" class="chip" data-set="outputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="outputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="outputTokens" data-val="8000" aria-pressed="false">8K</button></div>
+        <p class="field-hint">The answer, including reasoning (thinking) tokens.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="cache">Cached input share</label></div>
+        <div class="range-row">
+          <input id="cache" name="cache" type="range" min="0" max="100" step="5" value="0">
+          <output class="range-val" id="cacheVal" for="cache">0%</output>
+        </div>
+        <p class="field-hint">Part of the input served from the prompt cache, billed at the cheaper cache-read rate.</p>
+      </div>
+
+      <div class="field">
+        <label class="switch" for="batch">
+          <input id="batch" name="batch" type="checkbox">
+          <span class="track" aria-hidden="true"></span>
+          <span class="switch-text">Batch API (50% off)<small>For non-urgent jobs; results usually within 24 hours.</small></span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom:8px">
+        <div class="field-head"><span class="field-label">Display currency</span></div>
+        <div class="seg" id="currency" role="group" aria-label="Display currency">
+          <button type="button" data-cur="USD" aria-pressed="false">USD</button>
+          <button type="button" data-cur="JPY" aria-pressed="false">JPY</button>
+          <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+        </div>
+        <div class="fx-wrap" id="fxWrap" hidden>
+          <div class="fx-line"><label for="fx">1 USD =</label><input class="num-input" id="fx" type="number" inputmode="decimal" min="1" step="0.01" value="162"><span id="fxCur">JPY</span></div>
+        </div>
+      </div>
+
+      <button class="link-btn" id="reset" type="button">Reset to defaults</button>
+    </form>
+
+    <section class="card panel" aria-live="polite">
+      <div class="results-head">
+        <div>
+          <h2 class="panel-title">Monthly cost across 23 models</h2>
+          <p class="panel-sub" style="margin-bottom:0">Sorted from cheapest to most expensive. Prices are per 1M tokens in USD; costs are shown in your chosen currency.</p>
+        </div>
+      </div>
+      <p class="summary-line" id="summaryLine" style="margin-top:14px">With <strong>10,000</strong> requests a month at <strong>2,000</strong> input and <strong>500</strong> output tokens each, one month costs between <strong>$4.50</strong> and <strong>$360.00</strong> across 23 models.</p>
+      <div class="stat-grid">
+        <div class="stat best"><div class="k">Cheapest per month</div><div class="v" id="statBestVal">—</div><div class="s" id="statBestSub"></div></div>
+        <div class="stat"><div class="k">Most expensive per month</div><div class="v" id="statHighVal">—</div><div class="s" id="statHighSub"></div></div>
+        <div class="stat"><div class="k">Cheapest vs priciest</div><div class="v" id="statSpreadVal">—</div><div class="s" id="statSpreadSub"></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-chips" id="providerChips" role="group" aria-label="Provider filter">
+          <button type="button" class="chip" data-provider="all" aria-pressed="true">All models (23)</button>
+          <button type="button" class="chip" data-provider="openai" aria-pressed="false">OpenAI (5)</button>
+          <button type="button" class="chip" data-provider="anthropic" aria-pressed="false">Anthropic (9)</button>
+          <button type="button" class="chip" data-provider="google" aria-pressed="false">Google (9)</button>
+        </div>
+        <div class="sort-wrap">
+          <span class="sr-only" id="tableCount"></span>
+          <label for="sort">Sort</label>
+          <select id="sort" class="select">
+            <option value="monthly">Monthly cost (low to high)</option>
+            <option value="input">Input price</option>
+            <option value="output">Output price</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="col-rate">Input / 1M</th>
+              <th scope="col" class="col-rate">Cache read / 1M</th>
+              <th scope="col" class="col-rate">Output / 1M</th>
+              <th scope="col">Per request</th>
+              <th scope="col">Per month</th>
+              <th scope="col" class="col-year">Per year</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"><tr class="prov-anthropic is-cheapest" data-model="claude-haiku-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span><span class="badge best">Lowest cost</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$4.50</span><span class="bar" style="width:2%"></span></td><td class="num col-year">$54.00</td></tr><tr class="prov-openai" data-model="gpt-6-luna"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$4.50</span><span class="bar" style="width:2%"></span></td><td class="num col-year">$54.00</td></tr><tr class="prov-google" data-model="gemini-3.1-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.25</td><td class="num rate-cell col-rate">$0.025</td><td class="num rate-cell col-rate">$1.50</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$12.50</span><span class="bar" style="width:3%"></span></td><td class="num col-year">$150.00</td></tr><tr class="prov-google" data-model="gemini-3.5-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$0.03</td><td class="num rate-cell col-rate">$2.50</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$18.50</span><span class="bar" style="width:5%"></span></td><td class="num col-year">$222.00</td></tr><tr class="prov-google" data-model="gemini-3.6-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$33.75</span><span class="bar" style="width:9%"></span></td><td class="num col-year">$405.00</td></tr><tr class="prov-google" data-model="gemini-3.8-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$33.75</span><span class="bar" style="width:9%"></span></td><td class="num col-year">$405.00</td></tr><tr class="prov-anthropic" data-model="claude-haiku-4.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$5.00</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$45.00</span><span class="bar" style="width:12%"></span></td><td class="num col-year">$540.00</td></tr><tr class="prov-openai" data-model="gpt-6.1-terra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.05</td><td class="num rate-cell col-rate">$5.00</td><td class="num">$0.00</td><td class="num cost-cell"><span class="v">$45.00</span><span class="bar" style="width:12%"></span></td><td class="num col-year">$540.00</td></tr><tr class="prov-google" data-model="gemini-4-hydrogen"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$67.50</span><span class="bar" style="width:19%"></span></td><td class="num col-year">$810.00</td></tr><tr class="prov-google" data-model="gemini-helium"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$67.50</span><span class="bar" style="width:19%"></span></td><td class="num col-year">$810.00</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$90.00</span><span class="bar" style="width:25%"></span></td><td class="num col-year">$1,080.00</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$90.00</span><span class="bar" style="width:25%"></span></td><td class="num col-year">$1,080.00</td></tr><tr class="prov-openai" data-model="gpt-6.2-sol"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$90.00</span><span class="bar" style="width:25%"></span></td><td class="num col-year">$1,080.00</td></tr><tr class="prov-google" data-model="gemini-3.1-pro-preview"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$12.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$100.00</span><span class="bar" style="width:28%"></span></td><td class="num col-year">$1,200.00</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-4.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$15.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$135.00</span><span class="bar" style="width:38%"></span></td><td class="num col-year">$1,620.00</td></tr><tr class="prov-google" data-model="gemini-4-neon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.15</td><td class="num rate-cell col-rate">$15.00</td><td class="num">$0.01</td><td class="num cost-cell"><span class="v">$135.00</span><span class="bar" style="width:38%"></span></td><td class="num col-year">$1,620.00</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">$0.02</td><td class="num cost-cell"><span class="v">$180.00</span><span class="bar" style="width:50%"></span></td><td class="num col-year">$2,160.00</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">$0.02</td><td class="num cost-cell"><span class="v">$180.00</span><span class="bar" style="width:50%"></span></td><td class="num col-year">$2,160.00</td></tr><tr class="prov-google" data-model="gemini-4-carbon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">$0.02</td><td class="num cost-cell"><span class="v">$180.00</span><span class="bar" style="width:50%"></span></td><td class="num col-year">$2,160.00</td></tr><tr class="prov-anthropic" data-model="claude-opus-4.8"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td class="num rate-cell col-rate">$5.00</td><td class="num rate-cell col-rate">$0.50</td><td class="num rate-cell col-rate">$25.00</td><td class="num">$0.02</td><td class="num cost-cell"><span class="v">$225.00</span><span class="bar" style="width:62%"></span></td><td class="num col-year">$2,700.00</td></tr><tr class="prov-anthropic" data-model="claude-fable-5.2"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$40.00</td><td class="num">$0.04</td><td class="num cost-cell"><span class="v">$360.00</span><span class="bar" style="width:100%"></span></td><td class="num col-year">$4,320.00</td></tr><tr class="prov-openai" data-model="gpt-6.2-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">$0.04</td><td class="num cost-cell"><span class="v">$360.00</span><span class="bar" style="width:100%"></span></td><td class="num col-year">$4,320.00</td></tr><tr class="prov-openai" data-model="gpt-6.3-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">$0.04</td><td class="num cost-cell"><span class="v">$360.00</span><span class="bar" style="width:100%"></span></td><td class="num col-year">$4,320.00</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>How to read this table:</strong> Input, cache-read and output prices are USD per 1M tokens. A row marked <strong>Long context</strong> means the request is large enough that the provider&#x27;s higher long-context rate is billed on the whole request. Cache writes, cache storage, tool fees (e.g. web search), image and audio tokens, taxes and negotiated discounts are not included. Batch pricing is shown as a flat 50% discount for all three providers.</p>
+    </section>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <p class="kicker">Pricing data</p>
+      <h2>Model prices (USD per 1M tokens)</h2>
+      <p>List prices from the official pricing pages, collected on December 26, 2026. All three providers offer a 50% Batch API discount on the models below.</p>
+    </div>
+    <div class="card table-card" style="margin-top:14px">
+      <div class="static-wrap"><table class="static-table"><thead><tr><th>Model</th><th>Provider</th><th>Input</th><th>Cache read</th><th>Output</th><th>Long context (above threshold)</th></tr></thead><tbody><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td>OpenAI</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td>272K+: $4.00 / $15.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td>OpenAI</td><td>$1.00</td><td>$0.05</td><td>$5.00</td><td>272K+: $2.00 / $7.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td>OpenAI</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>272K+: $0.20 / $0.75</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td>Anthropic</td><td>$8.00</td><td>$0.20</td><td>$40.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span></div></td><td>Anthropic</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>100K+: $0.50 / $2.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td>Anthropic</td><td>$3.00</td><td>$0.30</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td>Anthropic</td><td>$5.00</td><td>$0.50</td><td>$25.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td>Anthropic</td><td>$1.00</td><td>$0.10</td><td>$5.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td>Google</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td>Google</td><td>$3.00</td><td>$0.15</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td>Google</td><td>$0.30</td><td>$0.03</td><td>$2.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td>Google</td><td>$0.25</td><td>$0.025</td><td>$1.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td>Google</td><td>$2.00</td><td>$0.20</td><td>$12.00</td><td>200K+: $4.00 / $18.00</td></tr></tbody></table></div>
+    </div>
+    <p class="table-note"><strong>Scheduled changes:</strong> Gemini 3.8 Flash and Gemini 3.6 Flash double to $1.50 input / $7.50 output (cache read $0.15) on January 1, 2027. From January 12, 2027, Gemini 4 cache writes cost 1.25× the input rate. Anthropic&#x27;s Claude 4.7-and-later tokenizer produces about 30% more tokens for the same text than older models. Sources: OpenAI API pricing, Claude Platform pricing docs, Gemini Developer API pricing.</p>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>How your LLM API bill is calculated</h2>
+      <p>Every provider in this calculator bills per token, with input and output priced separately and cached input priced lower. The calculator applies the same formula to all 23 models:</p>
+    </div>
+    <pre class="formula" aria-label="formula">cost per request = ( uncached input tokens × input price
+                   + cached input tokens  × cache-read price
+                   + output tokens        × output price ) ÷ 1,000,000
+                   × 0.5 when Batch API is on
+
+monthly cost = cost per request × requests per month</pre>
+    <ul class="prose"><li><strong>Input tokens</strong> include your system prompt, conversation history, retrieved context and the user message.</li>
+<li><strong>Output tokens</strong> include reasoning or thinking tokens, which providers bill at the output rate.</li>
+<li><strong>Prompt caching</strong>: the cached share of input is billed at the cache-read price — about 5–10% of the input price for most models (2.5% on Claude Fable 5.2). Cache writes and storage are excluded.</li>
+<li><strong>Long context</strong>: once input crosses the threshold, the provider&#x27;s long-context rate applies to the entire request — GPT models above 272,000 tokens, Claude Haiku 5.5 above 100,000, and Gemini 3.1 Pro Preview above 200,000. Other models have one price.</li>
+<li><strong>Batch API</strong>: all three providers take 50% off for asynchronous batch jobs.</li>
+<li><strong>Currency</strong>: JPY and KRW use a reference rate you can edit. Your card issuer&#x27;s rate and fees will differ.</li></ul>
+  </section>
+
+  <section class="section" id="save">
+    <div class="section-head">
+      <p class="kicker">Cost control</p>
+      <h2>Six ways to lower your LLM API bill</h2>
+    </div>
+    <div class="feature-grid"><div class="feature"><div class="num">1</div><h3>Use the prompt cache</h3><p>Put anything that repeats — system prompt, tool definitions, documents — first and keep it identical, so later calls read it at the cache-read rate instead of the input rate.</p></div>
+<div class="feature"><div class="num">2</div><h3>Batch what can wait</h3><p>Non-urgent jobs such as overnight summaries, backfills and evaluations run at 50% off through the Batch API on all three providers.</p></div>
+<div class="feature"><div class="num">3</div><h3>Route by task</h3><p>Send classification and extraction to a low-cost model such as GPT-6 Luna, Claude Haiku 5.5 or Gemini 3.1 Flash-Lite, and save flagship models for work that needs them.</p></div>
+<div class="feature"><div class="num">4</div><h3>Cap output tokens</h3><p>Output costs 4–5× the input price on most flagship models. Setting max output tokens and trimming verbose prompts often saves more than switching models.</p></div>
+<div class="feature"><div class="num">5</div><h3>Watch the long-context threshold</h3><p>Crossing 272K tokens (GPT), 100K (Claude Haiku 5.5) or 200K (Gemini 3.1 Pro Preview) re-prices the whole request. Retrieve less context when you can.</p></div>
+<div class="feature"><div class="num">6</div><h3>Count reasoning tokens</h3><p>Thinking tokens are billed as output. If a reasoning model is verbose, lower its reasoning effort or budget.</p></div></div>
+  </section>
+
+  <section class="section" id="tokens">
+    <div class="section-head">
+      <p class="kicker">Token cheat sheet</p>
+      <h2>How many tokens is your text?</h2>
+    </div>
+    <div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="feature"><h3>English</h3><p>About 4 characters per token, or roughly 0.75 words.</p></div>
+<div class="feature"><h3>Japanese</h3><p>Roughly 0.7–1 token per character — about 1.4–2× the tokens of the same content in English.</p></div>
+<div class="feature"><h3>Claude 4.7 and newer</h3><p>These models count about 30% more tokens for the same text than earlier Claude models.</p></div>
+<div class="feature"><h3>Code, URLs, emoji</h3><p>Numbers vary widely. Check the usage field in the API response for exact counts.</p></div></div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list"><details class="faq"><summary>How do I calculate LLM API cost?</summary><div class="faq-a"><p>Multiply input tokens by the input price, cached input tokens by the cache-read price, and output tokens by the output price; divide by 1,000,000 and multiply by the number of requests. If you use the Batch API, halve the result. That is exactly what this calculator does for every model in the table.</p></div></details>
+<details class="faq"><summary>How much does 1,000 requests cost?</summary><div class="faq-a"><p>At the default workload of 2,000 input and 500 output tokens per request, 1,000 requests cost from about $0.45 on GPT-6 Luna or Claude Haiku 5.5 up to $36 on GPT-6.3 Astra, GPT-6.2 Astra or Claude Fable 5.2 at standard rates. Caching and batch discounts lower those figures.</p></div></details>
+<details class="faq"><summary>Which LLM API is the cheapest?</summary><div class="faq-a"><p>At standard short-context rates, GPT-6 Luna and Claude Haiku 5.5 tie at $0.10 input / $0.50 output per 1M tokens. Gemini 3.1 Flash-Lite is $0.25 / $1.50 and Gemini 3.5 Flash-Lite is $0.30 / $2.50. The cheapest model for your workload also depends on how much input you cache and how long your outputs are.</p></div></details>
+<details class="faq"><summary>How much does prompt caching save?</summary><div class="faq-a"><p>Cache reads are billed at a fraction of the input price: 5% on most OpenAI models, Claude Opus 5.6, Claude Sonnet 5.6 and Gemini 4 models; 10% on Claude Haiku 5.5, GPT-6 Luna and Gemini 3.1 Flash-Lite; and 2.5% on Claude Fable 5.2. Move the cached-input slider to see the effect. Cache writes and storage fees are not included in this estimate.</p></div></details>
+<details class="faq"><summary>Does the Batch API really cut the price in half?</summary><div class="faq-a"><p>Yes. OpenAI, Anthropic and Google all discount asynchronous batch jobs by 50%, and results usually arrive within 24 hours. Turn on the Batch API switch to see batch pricing for every model. Some special models are not available for batch processing, so confirm on the provider&#x27;s pricing page before planning around it.</p></div></details>
+<details class="faq"><summary>When does a long-context rate apply?</summary><div class="faq-a"><p>When a single request exceeds the model&#x27;s threshold, the higher rate applies to all tokens in that request: GPT models above 272,000 input tokens (GPT-6.3 Astra goes from $8 / $40 to $16 / $60 per 1M), Claude Haiku 5.5 above 100,000 tokens ($0.10 / $0.50 becomes $0.50 / $2.50) and Gemini 3.1 Pro Preview above 200,000 tokens ($2 / $12 becomes $4 / $18). The calculator switches automatically and marks the row Long context.</p></div></details>
+<details class="faq"><summary>How many tokens is my prompt?</summary><div class="faq-a"><p>As a rough guide, English is about 4 characters per token and Japanese is roughly 0.7–1 token per character. Claude 4.7 and later models use a newer tokenizer that produces about 30% more tokens for the same text. Code, URLs and emoji vary widely, so check the usage field in the API response for exact counts.</p></div></details>
+<details class="faq"><summary>Are these prices current?</summary><div class="faq-a"><p>Prices were verified on December 26, 2026 from each provider&#x27;s official pricing page. Known scheduled changes are listed above — Gemini 3.8 Flash and 3.6 Flash double on January 1, 2027. Providers change prices often, so confirm on the official page before committing to a budget.</p></div></details>
+<details class="faq"><summary>Is my data sent anywhere?</summary><div class="faq-a"><p>No. The calculator is a static page: all calculations run in your browser with JavaScript, and your inputs are kept only in your browser&#x27;s local storage so they are restored on your next visit. Nothing is uploaded.</p></div></details></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>TokenTally</h4>
+        <p class="disclaimer">TokenTally is a free, independent LLM API cost calculator for developers, founders and finance teams. It is not affiliated with OpenAI, Anthropic or Google. Prices are list prices and estimates only — check your invoice or the official pricing pages before making decisions.</p>
+      </div>
+      <div>
+        <h4>Pricing sources</h4>
+        <ul>
+          <li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener nofollow" target="_blank">OpenAI API Pricing</a></li>
+          <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener nofollow" target="_blank">Claude Platform Pricing</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener nofollow" target="_blank">Gemini Developer API Pricing</a></li>
+        </ul>
+        <p style="margin-top:8px">All sources checked December 26, 2026.</p>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <ul><li><a href="./" hreflang="en">English</a></li><li><a href="ja/" hreflang="ja">日本語</a></li><li><a href="ko/" hreflang="ko">한국어</a></li></ul>
+        <h4 style="margin-top:14px">On this page</h4>
+        <ul>
+          <li><a href="#calculator">Calculator</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TokenTally · Estimates only, not billing advice.</span>
+      <span>Prices verified 2026-12-26</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.TT_LOCALE = "en";
+window.TT_DEFAULT_CURRENCY = "USD";
+</script>
+<script src="assets/prices.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

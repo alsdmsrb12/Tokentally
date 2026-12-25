@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>TokenTally — live UI test</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:20px;background:#0b1220;color:#e6edf7;line-height:1.5}
+  h1{font-size:1.25rem;margin:0 0 6px}
+  #summary{font-size:1.05rem;margin:10px 0}
+  .pass{color:#4ade80}.fail{color:#f87171}
+  table{border-collapse:collapse;font-size:.82rem;width:100%;max-width:1100px}
+  td,th{border:1px solid #2a3a58;padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#111a2e}
+  iframe{width:100%;max-width:1120px;height:900px;border:1px solid #2a3a58;border-radius:10px;display:none}
+  pre{background:#111a2e;padding:12px;border-radius:8px;font-size:.78rem;overflow:auto}
+</style>
+</head>
+<body>
+<h1>TokenTally — UI behaviour test (drives the real pages in iframes)</h1>
+<div id="summary">running…</div>
+<table id="results"><thead><tr><th>#</th><th>check</th><th>result</th></tr></thead><tbody id="rows"></tbody></table>
+<pre id="detail"></pre>
+<iframe id="frameEn" src="../index.html" title="EN page"></iframe>
+<iframe id="frameJa" src="../ja/index.html" title="JA page"></iframe>
+<iframe id="frameKo" src="../ko/index.html" title="KO page"></iframe>
+<script>
+(function () {
+  var passed = 0, failed = 0, lines = [];
+  function ok(cond, name, extra) {
+    if (cond) { passed++; lines.push(['PASS', name, '']); }
+    else { failed++; lines.push(['FAIL', name, extra || '']); }
+  }
+  function render() {
+    document.getElementById('summary').innerHTML = '<strong class="' + (failed ? 'fail' : 'pass') + '">' +
+      (failed ? 'FAIL' : 'PASS') + '</strong> — ' + passed + ' passed, ' + failed + ' failed';
+    document.getElementById('rows').innerHTML = lines.map(function (l, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + String(l[1]).replace(/</g, '&lt;') + (l[2] ? ' <em style="color:#94a3b8">(' + String(l[2]).replace(/</g, '&lt;') + ')</em>' : '') +
+        '</td><td class="' + l[0].toLowerCase() + '">' + l[0] + '</td></tr>';
+    }).join('');
+    document.title = (failed ? 'FAIL ' : 'PASS ') + passed + '/' + (passed + failed) + ' — TokenTally UI test';
+    window.TT_UI_TEST = { passed: passed, failed: failed, lines: lines };
+  }
+  function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function fire(win, el, type) {
+    var ev = new win.Event(type, { bubbles: true });
+    el.dispatchEvent(ev);
+  }
+  function loadFrame(id) {
+    return new Promise(function (res) {
+      var f = document.getElementById(id);
+      if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.TokenTallyApp) { res(f); return; }
+      f.addEventListener('load', function () { setTimeout(function () { res(f); }, 120); }, { once: true });
+    });
+  }
+  function txt(w, sel) { var el = w.document.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : null; }
+  function summary(w) { return txt(w, '#summaryLine'); }
+  function rowIds(w) { return Array.prototype.map.call(w.document.querySelectorAll('#tableBody tr'), function (tr) { return tr.dataset.model; }); }
+
+  async function main() {
+    var f = await loadFrame('frameEn');
+    var w = f.contentWindow, d = f.contentDocument;
+    ok(!!w.TokenTallyApp, 'app initialised on EN page');
+
+    // initial state
+    ok(rowIds(w).length === 23, 'initial table shows 23 models', rowIds(w).length);
+    ok(summary(w).indexOf('$4.50') >= 0 && summary(w).indexOf('$360.00') >= 0, 'default summary $4.50–$360.00', summary(w));
+    ok(txt(w, '#statBestVal') === '$4.50', 'stat best value $4.50', txt(w, '#statBestVal'));
+    ok(txt(w, '#statBestSub').indexOf('Claude Haiku 5.5') === 0, 'stat best sub names Claude Haiku 5.5', txt(w, '#statBestSub'));
+    ok(txt(w, '#statSpreadVal') === '80.0×', 'spread 80.0×', txt(w, '#statSpreadVal'));
+    ok(rowIds(w)[0] === 'claude-haiku-5.5' && rowIds(w)[22] === 'gpt-6.3-astra', 'rows sorted cheapest → priciest', rowIds(w)[0] + ' … ' + rowIds(w)[22]);
+    ok(d.querySelectorAll('#tableBody tr.is-cheapest').length === 1, 'exactly one cheapest row highlighted');
+    ok(d.querySelector('#currency button[data-cur="USD"]').getAttribute('aria-pressed') === 'true', 'EN defaults to USD');
+    ok(d.getElementById('fxWrap').hidden === true, 'FX field hidden for USD');
+
+    // type a new request count (input event)
+    var req = d.getElementById('req');
+    req.value = '100000'; fire(w, req, 'input');
+    ok(summary(w).indexOf('$45.00') >= 0 && summary(w).indexOf('$3,600.00') >= 0, '100K requests → $45.00–$3,600.00', summary(w));
+
+    // preset chip
+    d.querySelector('.chip[data-set="requests"][data-val="1000"]').click();
+    ok(d.getElementById('req').value === '1000', 'preset chip sets requests to 1000', d.getElementById('req').value);
+    ok(summary(w).indexOf('$0.45') >= 0 && summary(w).indexOf('$36.00') >= 0, '1K requests → $0.45–$36.00', summary(w));
+
+    // input tokens chip 32,000 → GPT-6.3 Astra per request = (32000*8 + 500*40)/1e6 = 0.276 → $276 for 1,000
+    d.querySelector('.chip[data-set="inputTokens"][data-val="32000"]').click();
+    ok(d.getElementById('inTok').value === '32000', 'preset chip sets input tokens to 32,000');
+    var astraRow = d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]');
+    ok(astraRow && astraRow.textContent.indexOf('$276.00') >= 0, 'GPT-6.3 Astra at 32K in / 500 out / 1K req = $276.00', astraRow && astraRow.textContent.replace(/\s+/g, ' '));
+    ok(astraRow && astraRow.textContent.indexOf('Long') < 0, 'GPT-6.3 Astra at 32K is not marked long-context');
+
+    // long-context via typing 300,000 input tokens
+    var inTok = d.getElementById('inTok');
+    inTok.value = '300000'; fire(w, inTok, 'input');
+    astraRow = d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]');
+    ok(astraRow && astraRow.classList.contains('is-cheapest') === false && astraRow.textContent.indexOf('$16.00') >= 0 && astraRow.textContent.indexOf('$60.00') >= 0,
+       '300K input switches GPT-6.3 Astra to long-context rates ($16/$60)', astraRow && astraRow.textContent.replace(/\s+/g, ' ').slice(0, 160));
+    ok(astraRow && /Long context/.test(astraRow.textContent), 'long-context badge appears');
+    // 300000*16 + 500*60 = 4,830,000 /1e6 = 4.83 per req → x1000 = $4,830.00
+    ok(astraRow && astraRow.textContent.indexOf('$4,830.00') >= 0, 'GPT-6.3 Astra long-context monthly = $4,830.00', astraRow && astraRow.textContent.replace(/\s+/g, ' ').slice(0, 200));
+    var fableRow = d.querySelector('#tableBody tr[data-model="claude-fable-5.2"]');
+    ok(fableRow && fableRow.textContent.indexOf('$2,420.00') >= 0, 'Claude Fable 5.2 stays at short-context $2,420.00', fableRow && fableRow.textContent.replace(/\s+/g, ' ').slice(0, 200));
+
+    // back to defaults for the remaining checks
+    d.getElementById('reset').click();
+    ok(d.getElementById('req').value === '10000' && d.getElementById('inTok').value === '2000' && d.getElementById('outTok').value === '500',
+       'reset restores 10,000 / 2,000 / 500');
+
+    // cache slider: 50% → GPT-6.3 Astra monthly $284.00
+    var cache = d.getElementById('cache');
+    cache.value = '50'; fire(w, cache, 'input');
+    ok(txt(w, '#cacheVal') === '50%', 'cache label shows 50%', txt(w, '#cacheVal'));
+    astraRow = d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]');
+    ok(astraRow && astraRow.textContent.indexOf('$284.00') >= 0, '50% cache → GPT-6.3 Astra $284.00', astraRow && astraRow.textContent.replace(/\s+/g, ' ').slice(0, 200));
+
+    // batch toggle: 50% off → $142.00
+    var batch = d.getElementById('batch');
+    batch.checked = true; fire(w, batch, 'change');
+    astraRow = d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]');
+    ok(astraRow && astraRow.textContent.indexOf('$142.00') >= 0, '50% cache + Batch → GPT-6.3 Astra $142.00', astraRow && astraRow.textContent.replace(/\s+/g, ' ').slice(0, 200));
+
+    // currency switch
+    d.querySelector('#currency button[data-cur="JPY"]').click();
+    ok(d.getElementById('fxWrap').hidden === false, 'FX field appears for JPY');
+    ok(d.getElementById('fx').value === '162', 'JPY default rate 162', d.getElementById('fx').value);
+    ok(summary(w).indexOf('¥') >= 0, 'summary shows yen symbol', summary(w));
+    astraJPY = d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]');
+    ok(astraJPY && /¥23,004|￥23,004/.test(astraJPY.textContent.replace(/\s+/g, ' ')), 'GPT-6.3 Astra in JPY (142 USD × 162 = ¥23,004)', astraJPY && astraJPY.textContent.replace(/\s+/g, ' ').slice(0, 200));
+    var fx = d.getElementById('fx'); fx.value = '150'; fire(w, fx, 'input');
+    ok(/¥21,300|￥21,300/.test(d.querySelector('#tableBody tr[data-model="gpt-6.3-astra"]').textContent), 'editing FX to 150 → ¥21,300');
+    d.querySelector('#currency button[data-cur="KRW"]').click();
+    ok(d.getElementById('fxCur').textContent === 'KRW' && d.getElementById('fx').value === '1334', 'KRW uses its own rate (1334)', d.getElementById('fx').value);
+    ok(summary(w).indexOf('₩') >= 0, 'summary shows won symbol', summary(w));
+    d.querySelector('#currency button[data-cur="USD"]').click();
+    ok(d.getElementById('fxWrap').hidden === true, 'USD hides FX field again');
+
+    // provider filter
+    d.querySelector('#providerChips [data-provider="anthropic"]').click();
+    ok(rowIds(w).length === 9, 'Anthropic filter → 9 rows', rowIds(w).length);
+    d.querySelector('#providerChips [data-provider="google"]').click();
+    ok(rowIds(w).length === 9, 'Google filter → 9 rows', rowIds(w).length);
+    d.querySelector('#providerChips [data-provider="openai"]').click();
+    ok(rowIds(w).length === 5, 'OpenAI filter → 5 rows', rowIds(w).length);
+    d.querySelector('#providerChips [data-provider="all"]').click();
+    ok(rowIds(w).length === 23, 'All filter → 23 rows', rowIds(w).length);
+
+    // sort
+    var sort = d.getElementById('sort'); sort.value = 'name'; fire(w, sort, 'change');
+    ok(rowIds(w)[0] === 'claude-fable-5.2', 'sort by name starts with Claude Fable 5.2', rowIds(w)[0]);
+    sort.value = 'input'; fire(w, sort, 'change');
+    ok(rowIds(w)[0] === 'claude-haiku-5.5', 'sort by input price starts with Claude Haiku 5.5 ($0.10)', rowIds(w)[0]);
+    ok(rowIds(w)[22] === 'gpt-6.3-astra', 'sort by input price ends with GPT-6.3 Astra ($8)', rowIds(w)[22]);
+    sort.value = 'monthly'; fire(w, sort, 'change');
+    ok(rowIds(w)[0] === 'claude-haiku-5.5', 'sort back to monthly');
+
+    // validation: empty and zero values do not produce NaN
+    req = d.getElementById('req'); req.value = ''; fire(w, req, 'input');
+    ok(summary(w).indexOf('NaN') < 0 && summary(w).indexOf('$4.50') >= 0, 'empty requests falls back to 10,000 (no NaN)', summary(w));
+    req.value = '0'; fire(w, req, 'input');
+    ok(summary(w).indexOf('$0.00') >= 0 && summary(w).indexOf('NaN') < 0, 'zero requests → $0.00 without NaN', summary(w));
+    d.getElementById('reset').click();
+
+    // theme toggle
+    var before = d.documentElement.getAttribute('data-theme');
+    d.getElementById('themeToggle').click();
+    var after = d.documentElement.getAttribute('data-theme');
+    ok(before !== after && (after === 'dark' || after === 'light'), 'theme toggles', before + ' → ' + after);
+    d.getElementById('themeToggle').click();
+
+    // localStorage persistence
+    try {
+      var saved = w.localStorage.getItem('tokentally.state.v1.en');
+      ok(saved && JSON.parse(saved).requests === 10000, 'state persisted in localStorage');
+    } catch (e) { ok(false, 'localStorage persistence', String(e)); }
+
+    // reload keeps a changed state (persistence round-trip)
+    req.value = '50000'; fire(w, req, 'input');
+    f.contentWindow.location.reload();
+    await new Promise(function (res) { f.addEventListener('load', function () { setTimeout(res, 150); }, { once: true }); });
+    w = f.contentWindow; d = f.contentDocument;
+    ok(d.getElementById('req').value === '50000', 'after reload the saved request count is restored (50,000)', d.getElementById('req').value);
+    w.localStorage.removeItem('tokentally.state.v1.en');
+    d.getElementById('reset').click();
+
+    // Japanese page: default currency JPY
+    var fj = await loadFrame('frameJa');
+    var wj = fj.contentWindow, dj = fj.contentDocument;
+    ok(dj.documentElement.lang === 'ja', 'JA page has lang="ja"');
+    ok(dj.querySelector('#currency button[data-cur="JPY"]').getAttribute('aria-pressed') === 'true', 'JA defaults to JPY');
+    ok(dj.getElementById('fxWrap').hidden === false, 'JA shows the FX field');
+    ok(summary(wj).indexOf('¥') >= 0, 'JA summary shows yen', summary(wj));
+    ok(/23モデル/.test(dj.querySelector('#tableBody').parentElement.textContent) || rowIds(wj).length === 23, 'JA table has 23 rows', rowIds(wj).length);
+    ok(dj.querySelector('#tableBody tr.is-cheapest .badge.best').textContent === '最安', 'JA badge text is 最安', dj.querySelector('#tableBody tr.is-cheapest .badge.best').textContent);
+    ok(dj.querySelectorAll('#tableBody .mname').length === 23, 'JA model names rendered', dj.querySelectorAll('#tableBody .mname').length);
+
+    // Korean page: default currency KRW
+    var fk = await loadFrame('frameKo');
+    var wk = fk.contentWindow, dk = fk.contentDocument;
+    ok(dk.documentElement.lang === 'ko', 'KO page has lang="ko"');
+    ok(dk.querySelector('#currency button[data-cur="KRW"]').getAttribute('aria-pressed') === 'true', 'KO defaults to KRW');
+    ok(summary(wk).indexOf('₩') >= 0, 'KO summary shows won', summary(wk));
+    ok(dk.querySelector('#tableBody tr.is-cheapest .badge.best').textContent === '최저 비용', 'KO badge text is 최저 비용', dk.querySelector('#tableBody tr.is-cheapest .badge.best').textContent);
+    // KO: 10,000 req, 2000 in, 500 out → Haiku 5.5 $4.50 × 1334 = ₩6,003
+    ok(/₩6,003/.test(dk.querySelector('#tableBody tr[data-model="claude-haiku-5.5"]').textContent), 'KO Haiku 5.5 monthly = ₩6,003', dk.querySelector('#tableBody tr[data-model="claude-haiku-5.5"]').textContent.replace(/\s+/g, ' ').slice(0, 160));
+
+    // SEO / static content smoke checks (EN)
+    var d0 = document.getElementById('frameEn').contentDocument;
+    ok(!!d0.querySelector('link[rel="canonical"]'), 'canonical present');
+    ok(d0.querySelectorAll('script[type="application/ld+json"]').length === 2, 'two JSON-LD blocks present');
+    var ld = JSON.parse(d0.querySelectorAll('script[type="application/ld+json"]')[1].textContent);
+    ok(ld['@type'] === 'FAQPage' && ld.mainEntity.length === 9, 'FAQPage JSON-LD has 9 questions', ld.mainEntity.length);
+    ok(d0.querySelectorAll('details.faq').length === 9, '9 visible FAQ items');
+    ok(d0.querySelector('link[rel="alternate"][hreflang="ja"]').href.indexOf('/ja/') >= 0, 'hreflang ja link present');
+    ok(d0.querySelector('meta[name="google-adsense-account"]').content === 'ca-pub-2401042525579221', 'AdSense account meta matches publisher');
+
+    render();
+  }
+
+  main().catch(function (e) {
+    failed++; lines.push(['FAIL', 'runtime error', String(e && e.stack || e)]); render();
+  });
+})();
+</script>
+</body>
+</html>

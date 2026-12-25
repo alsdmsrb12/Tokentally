@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>LLM API 비용 계산기 — OpenAI·Claude·Gemini 토큰 요금 계산 (2026)</title>
+<meta name="description" content="GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon 등 23개 모델의 API 비용을 프롬프트 캐시·Batch API 50% 할인·원/달러/엔 환산까지 반영해 계산하는 무료 도구. 2026년 12월 26일 공식 가격 기준. 가입 없이 브라우저에서 바로 계산합니다.">
+<meta name="keywords" content="LLM API 비용 계산기, 챗GPT API 가격 계산, Claude API 요금, Gemini API 가격, 토큰 비용 계산기, GPT-6.3 Astra 가격, Claude Fable 5.2, Gemini 4 Carbon, 프롬프트 캐시 절약, Batch API 할인, AI API 요금 계산">
+<link rel="canonical" href="https://alsdmsrb12.github.io/tokentally/ko/">
+<link rel="alternate" hreflang="en" href="https://alsdmsrb12.github.io/tokentally/">
+<link rel="alternate" hreflang="ja" href="https://alsdmsrb12.github.io/tokentally/ja/">
+<link rel="alternate" hreflang="ko" href="https://alsdmsrb12.github.io/tokentally/ko/">
+<link rel="alternate" hreflang="x-default" href="https://alsdmsrb12.github.io/tokentally/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TokenTally">
+<meta property="og:title" content="LLM API 비용 계산기 — 23개 모델, 캐시·배치 요금 반영">
+<meta property="og:description" content="OpenAI·Anthropic·Google 모델의 API 비용을 토큰 사용량으로 계산하세요. 프롬프트 캐시, Batch 50% 할인, 원/달러 환산 지원. 무료·가입 불필요.">
+<meta property="og:url" content="https://alsdmsrb12.github.io/tokentally/ko/">
+<meta property="og:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API 비용 계산기 — 23개 모델, 캐시·배치 요금 반영">
+<meta name="twitter:description" content="OpenAI·Anthropic·Google 모델의 API 비용을 토큰 사용량으로 계산하세요. 프롬프트 캐시, Batch 50% 할인, 원/달러 환산 지원. 무료·가입 불필요.">
+<meta name="twitter:image" content="https://alsdmsrb12.github.io/tokentally/assets/og.png">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tokentally.theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<meta name="google-adsense-account" content="ca-pub-2401042525579221">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2401042525579221" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TokenTally — LLM API 비용 계산기","url":"https://alsdmsrb12.github.io/tokentally/ko/","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Carbon 등 23개 모델의 API 비용을 프롬프트 캐시·Batch API 50% 할인·원/달러/엔 환산까지 반영해 계산하는 무료 도구. 2026년 12월 26일 공식 가격 기준. 가입 없이 브라우저에서 바로 계산합니다.","featureList":["Compare 23 OpenAI, Anthropic and Google LLM API models","Prompt caching (cache-read) pricing","Batch API 50% discount toggle","Long-context pricing tiers","USD, JPY and KRW display"],"publisher":{"@type":"Organization","name":"TokenTally","url":"https://alsdmsrb12.github.io/tokentally/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"LLM API 비용은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"입력 토큰×입력 단가 + 캐시 읽기 토큰×캐시 읽기 단가 + 출력 토큰×출력 단가를 구한 뒤 100만으로 나누고 요청 수를 곱합니다. Batch API를 쓰면 결과를 절반으로 합니다. 이 계산기는 표의 모든 모델에 같은 식을 적용합니다."}},{"@type":"Question","name":"1,000건 요청은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"기본 조건(요청당 입력 2,000·출력 500토큰)에서 1,000건 비용은 GPT-6 Luna·Claude Haiku 5.5의 약 $0.45부터 GPT-6.3 Astra·GPT-6.2 Astra·Claude Fable 5.2의 $36까지 차이가 납니다. 캐시와 배치 할인을 쓰면 더 낮아집니다."}},{"@type":"Question","name":"가장 싼 LLM API는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"표준 단문맥 기준으로 GPT-6 Luna와 Claude Haiku 5.5가 입력 $0.10·출력 $0.50(100만 토큰당)으로 공동 최저입니다. Gemini 3.1 Flash-Lite는 $0.25·$1.50, Gemini 3.5 Flash-Lite는 $0.30·$2.50입니다. 실제로 싼 모델은 캐시 비율과 출력 길이에 따라 달라집니다."}},{"@type":"Question","name":"프롬프트 캐시로 얼마나 아낄 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"캐시 읽기는 입력 단가의 일부만 냅니다. OpenAI 대부분·Claude Opus 5.6/Sonnet 5.6·Gemini 4는 5%, Claude Haiku 5.5·GPT-6 Luna·Gemini 3.1 Flash-Lite는 10%, Claude Fable 5.2는 2.5%입니다. 캐시 입력 슬라이더를 움직여 효과를 확인해 보세요. 캐시 쓰기·저장 비용은 포함되지 않습니다."}},{"@type":"Question","name":"Batch API는 정말 반값인가요?","acceptedAnswer":{"@type":"Answer","text":"네. OpenAI·Anthropic·Google 모두 비동기 배치 작업을 50% 할인합니다(결과는 보통 24시간 이내). Batch 스위치를 켜면 모든 모델의 배치 요금을 볼 수 있습니다. 일부 특수 모델은 지원하지 않을 수 있으니 계획 전 공식 페이지에서 확인하세요."}},{"@type":"Question","name":"장문 요금은 언제 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"한 요청의 입력이 기준선을 넘으면 그 요청의 모든 토큰에 더 비싼 요금이 적용됩니다. GPT 계열은 272,000토큰 초과(예: GPT-6.3 Astra $8/$40 → $16/$60), Claude Haiku 5.5는 100,000 초과($0.10/$0.50 → $0.50/$2.50), Gemini 3.1 Pro Preview는 200,000 초과($2/$12 → $4/$18)입니다. 계산기가 자동으로 전환하며 '장문 요금' 배지를 붙입니다."}},{"@type":"Question","name":"프롬프트는 토큰이 몇 개인가요?","acceptedAnswer":{"@type":"Answer","text":"대략 영어는 4글자당 1토큰, 일본어는 글자당 0.7~1토큰입니다. Claude 4.7 이상 토크나이저는 같은 텍스트를 약 30% 더 많이 셉니다. 코드·URL·이모지는 편차가 크므로 정확한 수치는 API 응답의 usage를 확인하세요."}},{"@type":"Question","name":"가격은 최신인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 26일 각 사 공식 가격 페이지에서 확인했습니다. 예정된 변경은 위에 적었으며 Gemini 3.8 Flash·3.6 Flash는 2027년 1월 1일부터 두 배가 됩니다. 가격은 자주 바뀌므로 예산을 정하기 전에 공식 페이지를 확인하세요."}},{"@type":"Question","name":"입력한 데이터가 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 정적 페이지이며 모든 계산은 브라우저의 JavaScript에서 처리됩니다. 입력값은 브라우저 로컬 스토리지에만 저장되어 다음 방문 때 복원되며 어디에도 전송되지 않습니다."}}]}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M9 11.5h14M9 16h14M9 20.5h9" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="2.1" fill="var(--accent-ink)"/></svg>
+      <span>TokenTally<small>LLM 비용 계산</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#calculator">계산기</a>
+      <a href="#how">계산 방식</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <nav class="lang-switch" aria-label="Language"><a href="../" hreflang="en">English</a><a href="../ja/" hreflang="ja">日本語</a><a href="../ko/" aria-current="page" hreflang="ko">한국어</a></nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>무료 · 가입 불필요 · 브라우저에서 실행</span>
+    <h1>LLM API 비용 계산기</h1>
+    <p class="lead">OpenAI·Anthropic·Google의 23개 모델을 대상으로 월 API 비용을 토큰 사용량으로 계산합니다. 프롬프트 캐싱, Batch API 50% 할인, USD·JPY·KRW 환산을 지원합니다. 계산은 전부 브라우저에서 이루어지며 입력한 값은 어디에도 전송되지 않습니다.</p>
+    <p class="hero-note">USD 기준 표준 정가(100만 토큰당)이며 2026년 12월 26일 각 사 공식 가격 페이지에서 확인했습니다.</p>
+  </section>
+
+  <section class="calc-grid" id="calculator" aria-label="사용량 입력">
+    <form class="card panel" id="inputPanel" autocomplete="off" onsubmit="return false;">
+      <h2 class="panel-title">사용량 입력</h2>
+      <p class="panel-sub">숫자를 바꾸면 결과가 바로 갱신됩니다.</p>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="req">월 요청 수</label></div>
+        <input class="num-input" id="req" name="req" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="10000">
+        <div class="chips"><button type="button" class="chip" data-set="requests" data-val="1000" aria-pressed="false">1K</button><button type="button" class="chip" data-set="requests" data-val="10000" aria-pressed="false">10K</button><button type="button" class="chip" data-set="requests" data-val="100000" aria-pressed="false">100K</button><button type="button" class="chip" data-set="requests" data-val="1000000" aria-pressed="false">1000K</button></div>
+        <p class="field-hint">한 달 동안 API를 호출하는 횟수.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="inTok">요청당 입력 토큰</label></div>
+        <input class="num-input" id="inTok" name="inTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="2000">
+        <div class="chips"><button type="button" class="chip" data-set="inputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="inputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="inputTokens" data-val="8000" aria-pressed="false">8K</button><button type="button" class="chip" data-set="inputTokens" data-val="32000" aria-pressed="false">32K</button></div>
+        <p class="field-hint">시스템 프롬프트 + 문맥 + 사용자 메시지.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="outTok">요청당 출력 토큰</label></div>
+        <input class="num-input" id="outTok" name="outTok" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="500">
+        <div class="chips"><button type="button" class="chip" data-set="outputTokens" data-val="200" aria-pressed="false">200</button><button type="button" class="chip" data-set="outputTokens" data-val="500" aria-pressed="false">500</button><button type="button" class="chip" data-set="outputTokens" data-val="2000" aria-pressed="false">2K</button><button type="button" class="chip" data-set="outputTokens" data-val="8000" aria-pressed="false">8K</button></div>
+        <p class="field-hint">응답 토큰 수(추론·생각 토큰 포함).</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="cache">캐시 입력 비율</label></div>
+        <div class="range-row">
+          <input id="cache" name="cache" type="range" min="0" max="100" step="5" value="0">
+          <output class="range-val" id="cacheVal" for="cache">0%</output>
+        </div>
+        <p class="field-hint">입력 중 프롬프트 캐시에서 읽어오는 비율. 더 싼 캐시 읽기 단가로 계산됩니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="switch" for="batch">
+          <input id="batch" name="batch" type="checkbox">
+          <span class="track" aria-hidden="true"></span>
+          <span class="switch-text">Batch API (50% 할인)<small>급하지 않은 작업용. 보통 24시간 이내에 결과가 반환됩니다.</small></span>
+        </label>
+      </div>
+
+      <div class="field" style="margin-bottom:8px">
+        <div class="field-head"><span class="field-label">표시 통화</span></div>
+        <div class="seg" id="currency" role="group" aria-label="표시 통화">
+          <button type="button" data-cur="USD" aria-pressed="false">USD</button>
+          <button type="button" data-cur="JPY" aria-pressed="false">JPY</button>
+          <button type="button" data-cur="KRW" aria-pressed="false">KRW</button>
+        </div>
+        <div class="fx-wrap" id="fxWrap" hidden>
+          <div class="fx-line"><label for="fx">1 USD =</label><input class="num-input" id="fx" type="number" inputmode="decimal" min="1" step="0.01" value="162"><span id="fxCur">JPY</span></div>
+        </div>
+      </div>
+
+      <button class="link-btn" id="reset" type="button">기본값으로 초기화</button>
+    </form>
+
+    <section class="card panel" aria-live="polite">
+      <div class="results-head">
+        <div>
+          <h2 class="panel-title">23개 모델의 월 비용</h2>
+          <p class="panel-sub" style="margin-bottom:0">저렴한 순서입니다. 단가는 100만 토큰당 USD, 비용은 선택한 통화로 표시합니다.</p>
+        </div>
+      </div>
+      <p class="summary-line" id="summaryLine" style="margin-top:14px">월 <strong>10,000</strong>회, 요청당 입력 <strong>2,000</strong> 토큰·출력 <strong>500</strong> 토큰이면 23개 모델의 월 비용은 <strong>₩6,003</strong>~<strong>₩480,240</strong>입니다.</p>
+      <div class="stat-grid">
+        <div class="stat best"><div class="k">월 비용 최저</div><div class="v" id="statBestVal">—</div><div class="s" id="statBestSub"></div></div>
+        <div class="stat"><div class="k">월 비용 최고</div><div class="v" id="statHighVal">—</div><div class="s" id="statHighSub"></div></div>
+        <div class="stat"><div class="k">최저 대 최고</div><div class="v" id="statSpreadVal">—</div><div class="s" id="statSpreadSub"></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-chips" id="providerChips" role="group" aria-label="Provider filter">
+          <button type="button" class="chip" data-provider="all" aria-pressed="true">전체 (23)</button>
+          <button type="button" class="chip" data-provider="openai" aria-pressed="false">OpenAI (5)</button>
+          <button type="button" class="chip" data-provider="anthropic" aria-pressed="false">Anthropic (9)</button>
+          <button type="button" class="chip" data-provider="google" aria-pressed="false">Google (9)</button>
+        </div>
+        <div class="sort-wrap">
+          <span class="sr-only" id="tableCount"></span>
+          <label for="sort">정렬</label>
+          <select id="sort" class="select">
+            <option value="monthly">월 비용 낮은 순</option>
+            <option value="input">입력 단가</option>
+            <option value="output">출력 단가</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="cost-table">
+          <thead>
+            <tr>
+              <th scope="col">모델</th>
+              <th scope="col" class="col-rate">입력 / 100만</th>
+              <th scope="col" class="col-rate">캐시 읽기 / 100만</th>
+              <th scope="col" class="col-rate">출력 / 100만</th>
+              <th scope="col">요청당</th>
+              <th scope="col">월 비용</th>
+              <th scope="col" class="col-year">연 비용</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"><tr class="prov-anthropic is-cheapest" data-model="claude-haiku-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span><span class="badge best">최저 비용</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">₩1</td><td class="num cost-cell"><span class="v">₩6,003</span><span class="bar" style="width:2%"></span></td><td class="num col-year">₩72,036</td></tr><tr class="prov-openai" data-model="gpt-6-luna"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$0.01</td><td class="num rate-cell col-rate">$0.50</td><td class="num">₩1</td><td class="num cost-cell"><span class="v">₩6,003</span><span class="bar" style="width:2%"></span></td><td class="num col-year">₩72,036</td></tr><tr class="prov-google" data-model="gemini-3.1-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.25</td><td class="num rate-cell col-rate">$0.025</td><td class="num rate-cell col-rate">$1.50</td><td class="num">₩2</td><td class="num cost-cell"><span class="v">₩16,675</span><span class="bar" style="width:3%"></span></td><td class="num col-year">₩200,100</td></tr><tr class="prov-google" data-model="gemini-3.5-flash-lite"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$0.03</td><td class="num rate-cell col-rate">$2.50</td><td class="num">₩2</td><td class="num cost-cell"><span class="v">₩24,679</span><span class="bar" style="width:5%"></span></td><td class="num col-year">₩296,148</td></tr><tr class="prov-google" data-model="gemini-3.6-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">₩5</td><td class="num cost-cell"><span class="v">₩45,022</span><span class="bar" style="width:9%"></span></td><td class="num col-year">₩540,270</td></tr><tr class="prov-google" data-model="gemini-3.8-flash"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span></div></td><td class="num rate-cell col-rate">$0.75</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$3.75</td><td class="num">₩5</td><td class="num cost-cell"><span class="v">₩45,022</span><span class="bar" style="width:9%"></span></td><td class="num col-year">₩540,270</td></tr><tr class="prov-anthropic" data-model="claude-haiku-4.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$5.00</td><td class="num">₩6</td><td class="num cost-cell"><span class="v">₩60,030</span><span class="bar" style="width:12%"></span></td><td class="num col-year">₩720,360</td></tr><tr class="prov-openai" data-model="gpt-6.1-terra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td class="num rate-cell col-rate">$1.00</td><td class="num rate-cell col-rate">$0.05</td><td class="num rate-cell col-rate">$5.00</td><td class="num">₩6</td><td class="num cost-cell"><span class="v">₩60,030</span><span class="bar" style="width:12%"></span></td><td class="num col-year">₩720,360</td></tr><tr class="prov-google" data-model="gemini-4-hydrogen"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">₩9</td><td class="num cost-cell"><span class="v">₩90,045</span><span class="bar" style="width:19%"></span></td><td class="num col-year">₩1,080,540</td></tr><tr class="prov-google" data-model="gemini-helium"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td class="num rate-cell col-rate">$1.50</td><td class="num rate-cell col-rate">$0.075</td><td class="num rate-cell col-rate">$7.50</td><td class="num">₩9</td><td class="num cost-cell"><span class="v">₩90,045</span><span class="bar" style="width:19%"></span></td><td class="num col-year">₩1,080,540</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">₩12</td><td class="num cost-cell"><span class="v">₩120,060</span><span class="bar" style="width:25%"></span></td><td class="num col-year">₩1,440,720</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">₩12</td><td class="num cost-cell"><span class="v">₩120,060</span><span class="bar" style="width:25%"></span></td><td class="num col-year">₩1,440,720</td></tr><tr class="prov-openai" data-model="gpt-6.2-sol"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.10</td><td class="num rate-cell col-rate">$10.00</td><td class="num">₩12</td><td class="num cost-cell"><span class="v">₩120,060</span><span class="bar" style="width:25%"></span></td><td class="num col-year">₩1,440,720</td></tr><tr class="prov-google" data-model="gemini-3.1-pro-preview"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td class="num rate-cell col-rate">$2.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$12.00</td><td class="num">₩13</td><td class="num cost-cell"><span class="v">₩133,400</span><span class="bar" style="width:28%"></span></td><td class="num col-year">₩1,600,800</td></tr><tr class="prov-anthropic" data-model="claude-sonnet-4.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.30</td><td class="num rate-cell col-rate">$15.00</td><td class="num">₩18</td><td class="num cost-cell"><span class="v">₩180,090</span><span class="bar" style="width:38%"></span></td><td class="num col-year">₩2,161,080</td></tr><tr class="prov-google" data-model="gemini-4-neon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td class="num rate-cell col-rate">$3.00</td><td class="num rate-cell col-rate">$0.15</td><td class="num rate-cell col-rate">$15.00</td><td class="num">₩18</td><td class="num cost-cell"><span class="v">₩180,090</span><span class="bar" style="width:38%"></span></td><td class="num col-year">₩2,161,080</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.5"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">₩24</td><td class="num cost-cell"><span class="v">₩240,120</span><span class="bar" style="width:50%"></span></td><td class="num col-year">₩2,881,440</td></tr><tr class="prov-anthropic" data-model="claude-opus-5.6"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">₩24</td><td class="num cost-cell"><span class="v">₩240,120</span><span class="bar" style="width:50%"></span></td><td class="num col-year">₩2,881,440</td></tr><tr class="prov-google" data-model="gemini-4-carbon"><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td class="num rate-cell col-rate">$4.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$20.00</td><td class="num">₩24</td><td class="num cost-cell"><span class="v">₩240,120</span><span class="bar" style="width:50%"></span></td><td class="num col-year">₩2,881,440</td></tr><tr class="prov-anthropic" data-model="claude-opus-4.8"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td class="num rate-cell col-rate">$5.00</td><td class="num rate-cell col-rate">$0.50</td><td class="num rate-cell col-rate">$25.00</td><td class="num">₩30</td><td class="num cost-cell"><span class="v">₩300,150</span><span class="bar" style="width:62%"></span></td><td class="num col-year">₩3,601,800</td></tr><tr class="prov-anthropic" data-model="claude-fable-5.2"><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.20</td><td class="num rate-cell col-rate">$40.00</td><td class="num">₩48</td><td class="num cost-cell"><span class="v">₩480,240</span><span class="bar" style="width:100%"></span></td><td class="num col-year">₩5,762,880</td></tr><tr class="prov-openai" data-model="gpt-6.2-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">₩48</td><td class="num cost-cell"><span class="v">₩480,240</span><span class="bar" style="width:100%"></span></td><td class="num col-year">₩5,762,880</td></tr><tr class="prov-openai" data-model="gpt-6.3-astra"><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td class="num rate-cell col-rate">$8.00</td><td class="num rate-cell col-rate">$0.40</td><td class="num rate-cell col-rate">$40.00</td><td class="num">₩48</td><td class="num cost-cell"><span class="v">₩480,240</span><span class="bar" style="width:100%"></span></td><td class="num col-year">₩5,762,880</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>표 읽는 법:</strong> 입력·캐시 읽기·출력 단가는 100만 토큰당 USD입니다. <strong>장문 요금</strong> 배지가 붙은 행은 요청의 입력이 기준선을 넘어 요청 전체에 더 비싼 장문 요금이 적용된 것입니다. 캐시 쓰기·저장 비용, 도구 사용료(웹 검색 등), 이미지·오디오 토큰, 세금, 개별 할인은 포함하지 않았습니다. Batch 가격은 세 제공자 모두 50% 할인으로 계산했습니다.</p>
+    </section>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <p class="kicker">가격 데이터</p>
+      <h2>모델별 가격 (100만 토큰당 USD)</h2>
+      <p>각 사 공식 가격 페이지에서 2026년 12월 26일에 수집한 표준 정가입니다. 아래 모든 모델은 Batch API 50% 할인을 지원합니다.</p>
+    </div>
+    <div class="card table-card" style="margin-top:14px">
+      <div class="static-wrap"><table class="static-table"><thead><tr><th>모델</th><th>제공자</th><th>입력</th><th>캐시 읽기</th><th>출력</th><th>장문 요금(기준선 초과)</th></tr></thead><tbody><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.3 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Astra</span></div></td><td>OpenAI</td><td>$8.00</td><td>$0.40</td><td>$40.00</td><td>272K+: $16.00 / $60.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.2 Sol</span></div></td><td>OpenAI</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td>272K+: $4.00 / $15.00</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6.1 Terra</span></div></td><td>OpenAI</td><td>$1.00</td><td>$0.05</td><td>$5.00</td><td>272K+: $2.00 / $7.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-openai"></span><span class="mname">GPT-6 Luna</span></div></td><td>OpenAI</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>272K+: $0.20 / $0.75</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Fable 5.2</span></div></td><td>Anthropic</td><td>$8.00</td><td>$0.20</td><td>$40.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.6</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.6</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 5.5</span></div></td><td>Anthropic</td><td>$0.10</td><td>$0.01</td><td>$0.50</td><td>100K+: $0.50 / $2.50</td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 5.5</span></div></td><td>Anthropic</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 5.5</span></div></td><td>Anthropic</td><td>$2.00</td><td>$0.10</td><td>$10.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Sonnet 4.6</span></div></td><td>Anthropic</td><td>$3.00</td><td>$0.30</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Opus 4.8</span></div></td><td>Anthropic</td><td>$5.00</td><td>$0.50</td><td>$25.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-anthropic"></span><span class="mname">Claude Haiku 4.5</span></div></td><td>Anthropic</td><td>$1.00</td><td>$0.10</td><td>$5.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Carbon</span></div></td><td>Google</td><td>$4.00</td><td>$0.20</td><td>$20.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Neon</span></div></td><td>Google</td><td>$3.00</td><td>$0.15</td><td>$15.00</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini Helium</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 4 Hydrogen</span></div></td><td>Google</td><td>$1.50</td><td>$0.075</td><td>$7.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.8 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.6 Flash</span> <span class="tier-note">↑ 2027-01-01</span></div></td><td>Google</td><td>$0.75</td><td>$0.075</td><td>$3.75</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.5 Flash-Lite</span></div></td><td>Google</td><td>$0.30</td><td>$0.03</td><td>$2.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Flash-Lite</span></div></td><td>Google</td><td>$0.25</td><td>$0.025</td><td>$1.50</td><td><span aria-hidden="true">—</span></td></tr><tr><td><div class="model-cell"><span class="prov-dot prov-google"></span><span class="mname">Gemini 3.1 Pro Preview</span></div></td><td>Google</td><td>$2.00</td><td>$0.20</td><td>$12.00</td><td>200K+: $4.00 / $18.00</td></tr></tbody></table></div>
+    </div>
+    <p class="table-note"><strong>예정된 변경:</strong> Gemini 3.8 Flash와 3.6 Flash는 2027년 1월 1일부터 입력 $1.50·출력 $7.50(캐시 읽기 $0.15)로 인상됩니다. 2027년 1월 12일부터 Gemini 4 캐시 쓰기는 입력 단가의 1.25배가 됩니다. 또한 Claude 4.7 이상의 토크나이저는 같은 텍스트를 이전 모델보다 약 30% 더 많은 토큰으로 셉니다. 출처: OpenAI API Pricing · Claude Platform Pricing · Gemini Developer API Pricing.</p>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="kicker">계산 방식</p>
+      <h2>LLM API 요금은 이렇게 계산합니다</h2>
+      <p>이 계산기의 23개 모델은 모두 토큰 단위 종량제이며, 입력과 출력 단가가 다르고 캐시에서 읽은 입력은 더 싼 단가로 청구됩니다. 모든 모델에 같은 식을 적용합니다.</p>
+    </div>
+    <pre class="formula" aria-label="formula">요청당 비용 = ( 캐시 밖 입력 토큰 × 입력 단가
+             + 캐시 읽기 토큰 × 캐시 읽기 단가
+             + 출력 토큰      × 출력 단가 ) ÷ 1,000,000
+             × Batch API 사용 시 0.5
+
+월 비용 = 요청당 비용 × 월 요청 수</pre>
+    <ul class="prose"><li><strong>입력 토큰</strong>에는 시스템 프롬프트, 대화 기록, 검색된 문맥, 사용자 메시지가 포함됩니다.</li>
+<li><strong>출력 토큰</strong>에는 추론·생각 토큰이 포함되며 출력 단가로 청구됩니다.</li>
+<li><strong>프롬프트 캐시</strong>: 캐시에서 읽은 입력은 캐시 읽기 단가로 청구됩니다. 대부분 모델에서 입력 단가의 5~10%(Claude Fable 5.2는 2.5%)입니다. 캐시 쓰기와 저장 비용은 제외했습니다.</li>
+<li><strong>장문 요금</strong>: 입력이 기준선을 넘으면 요청 전체에 장문 요금이 적용됩니다. GPT 계열 272,000토큰 초과, Claude Haiku 5.5 100,000 초과, Gemini 3.1 Pro Preview 200,000 초과이며 그 외 모델은 단일 요금입니다.</li>
+<li><strong>Batch API</strong>: 세 제공자 모두 비동기 배치 작업에 50% 할인을 적용합니다.</li>
+<li><strong>환율</strong>: JPY·KRW는 직접 수정할 수 있는 참고 환율로 환산합니다. 카드사 환율·수수료와는 다릅니다.</li></ul>
+  </section>
+
+  <section class="section" id="save">
+    <div class="section-head">
+      <p class="kicker">비용 관리</p>
+      <h2>API 비용을 줄이는 6가지 방법</h2>
+    </div>
+    <div class="feature-grid"><div class="feature"><div class="num">1</div><h3>프롬프트 캐시 활용</h3><p>반복되는 부분(시스템 프롬프트, 도구 정의, 문서)을 앞쪽에 두고 매번 똑같이 유지하세요. 다음 호출부터 입력 단가 대신 캐시 읽기 단가로 청구됩니다.</p></div>
+<div class="feature"><div class="num">2</div><h3>기다려도 되는 작업은 배치로</h3><p>야간 요약, 과거 데이터 일괄 처리, 평가 작업은 Batch API로 50% 할인을 받으세요.</p></div>
+<div class="feature"><div class="num">3</div><h3>용도별로 모델 나누기</h3><p>분류·추출은 GPT-6 Luna, Claude Haiku 5.5, Gemini 3.1 Flash-Lite 같은 저가 모델로 보내고, 최상위 모델은 꼭 필요한 작업에만 쓰세요.</p></div>
+<div class="feature"><div class="num">4</div><h3>출력 토큰 제한</h3><p>상위 모델은 출력 단가가 입력 단가의 4~5배입니다. 최대 출력 토큰을 설정하고 장황한 프롬프트를 다듬는 것이 모델을 바꾸는 것보다 더 많이 아낄 때가 많습니다.</p></div>
+<div class="feature"><div class="num">5</div><h3>장문 기준선 주의</h3><p>GPT 272K, Claude Haiku 5.5 100K, Gemini 3.1 Pro Preview 200K를 넘으면 요청 전체가 비싸집니다. 줄일 수 있는 문맥은 줄이세요.</p></div>
+<div class="feature"><div class="num">6</div><h3>생각 토큰도 계산</h3><p>추론 모델의 생각 토큰은 출력으로 청구됩니다. 장황하면 추론 강도(reasoning effort)를 낮추거나 상한을 두세요.</p></div></div>
+  </section>
+
+  <section class="section" id="tokens">
+    <div class="section-head">
+      <p class="kicker">토큰 감각</p>
+      <h2>내 텍스트는 토큰이 몇 개일까?</h2>
+    </div>
+    <div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="feature"><h3>영어</h3><p>대략 4글자에 1토큰(약 0.75단어).</p></div>
+<div class="feature"><h3>일본어</h3><p>글자당 약 0.7~1토큰으로 같은 내용의 영어보다 1.4~2배 많아집니다.</p></div>
+<div class="feature"><h3>Claude 4.7 이상</h3><p>같은 텍스트도 이전 모델보다 약 30% 더 많은 토큰으로 셉니다.</p></div>
+<div class="feature"><h3>코드·URL·이모지</h3><p>편차가 커서 정확한 수치는 API 응답의 usage에서 확인하세요.</p></div></div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="kicker">자주 묻는 질문</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list"><details class="faq"><summary>LLM API 비용은 어떻게 계산하나요?</summary><div class="faq-a"><p>입력 토큰×입력 단가 + 캐시 읽기 토큰×캐시 읽기 단가 + 출력 토큰×출력 단가를 구한 뒤 100만으로 나누고 요청 수를 곱합니다. Batch API를 쓰면 결과를 절반으로 합니다. 이 계산기는 표의 모든 모델에 같은 식을 적용합니다.</p></div></details>
+<details class="faq"><summary>1,000건 요청은 얼마인가요?</summary><div class="faq-a"><p>기본 조건(요청당 입력 2,000·출력 500토큰)에서 1,000건 비용은 GPT-6 Luna·Claude Haiku 5.5의 약 $0.45부터 GPT-6.3 Astra·GPT-6.2 Astra·Claude Fable 5.2의 $36까지 차이가 납니다. 캐시와 배치 할인을 쓰면 더 낮아집니다.</p></div></details>
+<details class="faq"><summary>가장 싼 LLM API는 무엇인가요?</summary><div class="faq-a"><p>표준 단문맥 기준으로 GPT-6 Luna와 Claude Haiku 5.5가 입력 $0.10·출력 $0.50(100만 토큰당)으로 공동 최저입니다. Gemini 3.1 Flash-Lite는 $0.25·$1.50, Gemini 3.5 Flash-Lite는 $0.30·$2.50입니다. 실제로 싼 모델은 캐시 비율과 출력 길이에 따라 달라집니다.</p></div></details>
+<details class="faq"><summary>프롬프트 캐시로 얼마나 아낄 수 있나요?</summary><div class="faq-a"><p>캐시 읽기는 입력 단가의 일부만 냅니다. OpenAI 대부분·Claude Opus 5.6/Sonnet 5.6·Gemini 4는 5%, Claude Haiku 5.5·GPT-6 Luna·Gemini 3.1 Flash-Lite는 10%, Claude Fable 5.2는 2.5%입니다. 캐시 입력 슬라이더를 움직여 효과를 확인해 보세요. 캐시 쓰기·저장 비용은 포함되지 않습니다.</p></div></details>
+<details class="faq"><summary>Batch API는 정말 반값인가요?</summary><div class="faq-a"><p>네. OpenAI·Anthropic·Google 모두 비동기 배치 작업을 50% 할인합니다(결과는 보통 24시간 이내). Batch 스위치를 켜면 모든 모델의 배치 요금을 볼 수 있습니다. 일부 특수 모델은 지원하지 않을 수 있으니 계획 전 공식 페이지에서 확인하세요.</p></div></details>
+<details class="faq"><summary>장문 요금은 언제 적용되나요?</summary><div class="faq-a"><p>한 요청의 입력이 기준선을 넘으면 그 요청의 모든 토큰에 더 비싼 요금이 적용됩니다. GPT 계열은 272,000토큰 초과(예: GPT-6.3 Astra $8/$40 → $16/$60), Claude Haiku 5.5는 100,000 초과($0.10/$0.50 → $0.50/$2.50), Gemini 3.1 Pro Preview는 200,000 초과($2/$12 → $4/$18)입니다. 계산기가 자동으로 전환하며 &#x27;장문 요금&#x27; 배지를 붙입니다.</p></div></details>
+<details class="faq"><summary>프롬프트는 토큰이 몇 개인가요?</summary><div class="faq-a"><p>대략 영어는 4글자당 1토큰, 일본어는 글자당 0.7~1토큰입니다. Claude 4.7 이상 토크나이저는 같은 텍스트를 약 30% 더 많이 셉니다. 코드·URL·이모지는 편차가 크므로 정확한 수치는 API 응답의 usage를 확인하세요.</p></div></details>
+<details class="faq"><summary>가격은 최신인가요?</summary><div class="faq-a"><p>2026년 12월 26일 각 사 공식 가격 페이지에서 확인했습니다. 예정된 변경은 위에 적었으며 Gemini 3.8 Flash·3.6 Flash는 2027년 1월 1일부터 두 배가 됩니다. 가격은 자주 바뀌므로 예산을 정하기 전에 공식 페이지를 확인하세요.</p></div></details>
+<details class="faq"><summary>입력한 데이터가 전송되나요?</summary><div class="faq-a"><p>아니요. 정적 페이지이며 모든 계산은 브라우저의 JavaScript에서 처리됩니다. 입력값은 브라우저 로컬 스토리지에만 저장되어 다음 방문 때 복원되며 어디에도 전송되지 않습니다.</p></div></details></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>TokenTally</h4>
+        <p class="disclaimer">TokenTally는 개발자·창업자·재무 담당자를 위한 무료 독립 LLM API 비용 계산기입니다. OpenAI·Anthropic·Google과 제휴 관계가 없습니다. 표시 금액은 정가 기준 추정치이므로 계약·예산 결정 전에 청구서나 각 사 공식 가격 페이지를 확인하세요.</p>
+      </div>
+      <div>
+        <h4>가격 출처</h4>
+        <ul>
+          <li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener nofollow" target="_blank">OpenAI API Pricing</a></li>
+          <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener nofollow" target="_blank">Claude Platform Pricing</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener nofollow" target="_blank">Gemini Developer API Pricing</a></li>
+        </ul>
+        <p style="margin-top:8px">2026년 12월 26일 확인.</p>
+      </div>
+      <div>
+        <h4>언어</h4>
+        <ul><li><a href="../" hreflang="en">English</a></li><li><a href="../ja/" hreflang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko">한국어</a></li></ul>
+        <h4 style="margin-top:14px">이 페이지</h4>
+        <ul>
+          <li><a href="#calculator">계산기</a></li>
+          <li><a href="#how">계산 방식</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TokenTally · 추정치이며 실제 청구액을 보장하지 않습니다.</span>
+      <span>Prices verified 2026-12-26</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.TT_LOCALE = "ko";
+window.TT_DEFAULT_CURRENCY = "KRW";
+</script>
+<script src="../assets/prices.js"></script>
+<script src="../assets/calc.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
