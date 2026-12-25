@@ -17,7 +17,7 @@ import html
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 
-BASE = "https://alsdmsrb12.github.io/tokentally"  # no trailing slash
+BASE = "https://alsdmsrb12.github.io/Tokentally"  # no trailing slash (repo: alsdmsrb12/Tokentally)
 VERIFIED = "2026-12-26"
 VERIFIED_HUMAN = {"en": "December 26, 2026", "ja": "2026年12月26日", "ko": "2026년 12월 26일"}
 FX = {"JPY": 162, "KRW": 1334}  # reference rates, editable in the UI
@@ -1021,13 +1021,13 @@ def build_404():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page not found — TokenTally</title>
-<link rel="stylesheet" href="/tokentally/assets/style.css">
+<link rel="stylesheet" href="/Tokentally/assets/style.css">
 </head>
 <body>
 <main class="wrap" style="padding:80px 20px;max-width:640px">
   <p class="kicker">404</p>
   <h1 style="font-size:2rem">Page not found</h1>
-  <p>That page does not exist. Go back to the <a href="/tokentally/">LLM API cost calculator</a> · <a href="/tokentally/ja/">日本語</a> · <a href="/tokentally/ko/">한국어</a>.</p>
+  <p>That page does not exist. Go back to the <a href="/Tokentally/">LLM API cost calculator</a> · <a href="/Tokentally/ja/">日本語</a> · <a href="/Tokentally/ko/">한국어</a>.</p>
 </main>
 </body>
 </html>

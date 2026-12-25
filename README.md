@@ -2,7 +2,7 @@
 
 Free, static, bilingual (English / 日本語 / 한국어) calculator that estimates monthly LLM API spend across 23 OpenAI, Anthropic and Google Gemini models — including prompt-caching (cache-read) pricing, long-context tiers, the 50% Batch API discount and USD / JPY / KRW display.
 
-- Live (GitHub Pages): https://alsdmsrb12.github.io/tokentally/
+- Live (GitHub Pages): https://alsdmsrb12.github.io/Tokentally/
 - No backend, no build step, no tracking. Everything runs in the browser; inputs stay in `localStorage`.
 - Prices verified **2026-12-26** from the official pricing pages:
   - OpenAI: https://developers.openai.com/api/docs/pricing
