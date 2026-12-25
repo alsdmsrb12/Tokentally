@@ -155,6 +155,7 @@
     ok(rowIds(w)[0] === 'claude-haiku-5.5', 'sort back to monthly');
 
     // validation: empty and zero values do not produce NaN
+    d.getElementById('reset').click();
     req = d.getElementById('req'); req.value = ''; fire(w, req, 'input');
     ok(summary(w).indexOf('NaN') < 0 && summary(w).indexOf('$4.50') >= 0, 'empty requests falls back to 10,000 (no NaN)', summary(w));
     req.value = '0'; fire(w, req, 'input');
@@ -189,7 +190,7 @@
     ok(dj.documentElement.lang === 'ja', 'JA page has lang="ja"');
     ok(dj.querySelector('#currency button[data-cur="JPY"]').getAttribute('aria-pressed') === 'true', 'JA defaults to JPY');
     ok(dj.getElementById('fxWrap').hidden === false, 'JA shows the FX field');
-    ok(summary(wj).indexOf('¥') >= 0, 'JA summary shows yen', summary(wj));
+    ok(summary(wj).indexOf('¥') >= 0 || summary(wj).indexOf('￥') >= 0, 'JA summary shows yen', summary(wj));
     ok(/23モデル/.test(dj.querySelector('#tableBody').parentElement.textContent) || rowIds(wj).length === 23, 'JA table has 23 rows', rowIds(wj).length);
     ok(dj.querySelector('#tableBody tr.is-cheapest .badge.best').textContent === '最安', 'JA badge text is 最安', dj.querySelector('#tableBody tr.is-cheapest .badge.best').textContent);
     ok(dj.querySelectorAll('#tableBody .mname').length === 23, 'JA model names rendered', dj.querySelectorAll('#tableBody .mname').length);
